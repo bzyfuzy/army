@@ -1,0 +1,189 @@
+# =============================================================================
+# BZY-ARM CAD interface parameters  (all lengths in mm)
+# =============================================================================
+# Geometry that is NOT a sizing input (that lives in arm.toml) but is needed to
+# build solids: purchased-part interface envelopes, fastener/fit rules, print
+# rules. Every value carries a status like catalog.toml:
+#   std      = standard dimension (NEMA ICS 16, ISO 9409, ISO 15 bearings)
+#   assumed  = placeholder envelope; REPLACE with the chosen vendor's drawing
+# =============================================================================
+
+[print]
+max_part = 100.0          # hard limit, every printed body, in its print orientation
+bed = 120.0               # Voron 0.2 build volume (X = Y = Z = 120)
+fit_slip = 0.20           # diametral clearance, printed spigot into metal bore
+fit_press = -0.10         # printed bores for bearings: printed undersize, reamed to fit
+sleeve_od = { M3 = 5.0, M4 = 6.0, M5 = 8.0 }   # steel compression-limiter sleeve OD
+insert_pilot = { M3 = 4.0, M4 = 5.6 }          # heat-set insert pilot hole (secondary loads only)
+dowel = 4.0               # steel dowel pin d (ISO 8734 4 m6)
+min_wall = 2.4
+
+[fastener]
+clear = { M3 = 3.4, M4 = 4.5, M5 = 5.5, M6 = 6.6 }
+tap   = { M3 = 2.5, M4 = 3.3, M5 = 4.2, M6 = 5.0 }
+head_d = { M3 = 5.5, M4 = 7.0, M5 = 8.5, M6 = 10.0 }   # ISO 4762 socket head
+
+# ---------------------------------------------------------- motors (NEMA) ----
+[motor.nema17]
+status = "std"
+side = 42.3
+bolt_spacing = 31.0
+bolt = "M3"
+pilot_d = 22.0
+pilot_h = 2.0
+shaft_d = 5.0
+shaft_l = 24.0
+
+[motor.nema23]
+status = "std"
+side = 57.0
+bolt_spacing = 47.14
+bolt = "M5"
+pilot_d = 38.1
+pilot_h = 1.6
+shaft_d = 8.0
+shaft_l = 21.0
+
+# Body length per catalog drive id, including rear encoder / brake. assumed where noted.
+[motor_length]
+cl17 = 63.5        # 17HS24 closed-loop incl. encoder (vendor snippet)
+cl17s = 68.0       # assumed
+cl23_bk = 125.0    # assumed: 76.5 body (vendor, confirmed body-only) + ~22 encoder + ~27 brake
+cl23s_bk = 105.0   # assumed: 56 body + encoder + brake
+s17p = 35.0        # assumed: 23 mm pancake + magnetic encoder board
+
+# ------------------------------------------------- strain-wave unit envelopes -
+# Unit type (integrated crossed-roller output bearing), solid input, coaxial motor.
+# Layout along the axis: [output face]--len--[fixed-ring face with pilot].
+# ALL assumed size-class envelopes: replace with the vendor drawing (A1).
+[reducer.hd14]
+status = "assumed"
+od = 70.0
+len = 40.0
+pilot_d = 50.0            # male register on the fixed-ring face
+pilot_h = 3.0
+fix_pcd = 62.0
+fix_n = 6
+fix_bolt = "M3"
+out_d = 46.0              # rotating output disc
+out_pcd = 36.0
+out_n = 6
+out_bolt = "M3"
+out_proj = 2.0            # output disc stands proud of the fixed ring
+input_gap = 28.0          # motor mounting face -> fixed-ring face: room for WG coupling + set-screw access
+mass = 0.45
+
+[reducer.hd17]
+status = "assumed"
+od = 80.0
+len = 44.0
+pilot_d = 58.0
+pilot_h = 3.0
+fix_pcd = 72.0
+fix_n = 8
+fix_bolt = "M3"
+out_d = 54.0
+out_pcd = 44.0
+out_n = 8
+out_bolt = "M3"
+out_proj = 2.0
+input_gap = 28.0
+mass = 0.65
+
+[reducer.hd20]
+status = "assumed"
+od = 90.0
+len = 48.0
+pilot_d = 66.0
+pilot_h = 3.0
+fix_pcd = 82.0
+fix_n = 8
+fix_bolt = "M4"
+out_d = 62.0
+out_pcd = 50.0
+out_n = 8
+out_bolt = "M4"
+out_proj = 2.0
+input_gap = 32.0
+mass = 0.95
+
+# NEMA17 economy planetary (J6). assumed envelope, typical of the PG series.
+[reducer.pg17]
+status = "assumed"
+od = 36.0
+len = 35.0
+out_shaft_d = 8.0
+out_shaft_l = 20.0
+face_pcd = 28.0
+face_n = 4
+face_bolt = "M3"
+mass = 0.17
+
+# stage id (catalog) -> reducer envelope key
+[stage_envelope]
+hd14_30 = "hd14"
+hd14_50 = "hd14"
+hd17_50 = "hd17"
+hd20_50 = "hd20"
+pg17_19 = "pg17"
+
+# ------------------------------------------------------------- structure ----
+[structure]
+plate_t = 6.0             # aluminium joint plates (laser-cut 6061/5083)
+base_plate_t = 8.0
+turntable_t = 8.0
+base_od = 176.0           # (legacy round base)
+base_box = 170.0          # square base housing, outer, chamfered vertical edges
+base_chamfer = 14.0
+base_window = [52.0, 56.0, 10.0, 2.2]   # recess width, height, corner chamfer, depth (one per quadrant face)
+standoff_d = 10.0
+motor_floor_gap = 2.0     # J1 motor rear face above base plate
+clamp_wall = 6.0          # aluminium tube-clamp wall
+hub_width = 50.0          # J2 upper-arm hub (along J2 axis)
+joint_clear = 3.0         # minimum running clearance between moving bodies
+elbow_plate_y = 16.0      # J3 reducer fixed face position along J3 axis (from upper-arm centre)
+j4_plate_x = 44.0         # J4 plate position along forearm (from J3 axis)
+wrist_out_gap = 32.0      # J5 output face distance from forearm centre line (J6 motor half-width + cradle plate + 2.85 mm)
+shell_wall = 2.4
+shell_gap = 0.5           # radial gap shell <-> tube
+cable_channel = [12.0, 8.0]   # width x depth, inside link shells
+shell_corner_r = 14.0     # 'pill' link-cover corner radius
+
+[flange]                  # ISO 9409-1-31.5-4-M5
+status = "std"
+od = 50.0
+t = 8.0
+pcd = 31.5
+n = 4
+bolt = "M5"
+pilot_d = 20.0
+pilot_depth = 4.0
+dowel_d = 5.0
+
+[idler_bearing]           # J2 idler side (radial only, floating)
+name = "6801-2RS"
+d = 12.0
+D = 21.0
+B = 5.0
+status = "std"
+
+# Effective-density factors for printed parts (walls + infill) used for mass
+# and filament estimates.
+[print_profile.structural]   # PA-CF housings/brackets: 6 walls, 40 % gyroid
+material = "pa_cf"
+fill_factor = 0.65
+walls = 6
+infill = "40% gyroid"
+[print_profile.shell]        # ASA shells/covers: 3 walls, 15 % gyroid
+material = "asa"
+fill_factor = 0.55
+walls = 3
+infill = "15% gyroid"
+
+[density]                 # g/cm^3
+pa_cf = 1.17
+asa = 1.07
+petg = 1.27
+al = 2.70
+steel = 7.85
+volumetric_rate = 8.0     # mm^3/s effective average (Voron 0.2, incl. travel), for time estimates

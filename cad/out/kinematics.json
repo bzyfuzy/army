@@ -1,0 +1,107 @@
+{
+ "units": "mm",
+ "home_pose": "all joints 0; upper arm vertical, forearm horizontal",
+ "joints": {
+  "J1": {
+   "origin": [
+    0,
+    0,
+    147.5
+   ],
+   "axis": [
+    0,
+    0,
+    1
+   ],
+   "parent": "base",
+   "child": "link1"
+  },
+  "J2": {
+   "origin": [
+    30.0,
+    0,
+    220.0
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "parent": "link1",
+   "child": "link2"
+  },
+  "J3": {
+   "origin": [
+    30.0,
+    0,
+    450.05
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "parent": "link2",
+   "child": "link3"
+  },
+  "J4": {
+   "origin": [
+    116.0,
+    -65,
+    505.05
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "parent": "link3",
+   "child": "link4"
+  },
+  "J5": {
+   "origin": [
+    229.95,
+    -65,
+    505.05
+   ],
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "parent": "link4",
+   "child": "link5"
+  },
+  "J6": {
+   "origin": [
+    277.95,
+    -65,
+    505.05
+   ],
+   "axis": [
+    1,
+    0,
+    0
+   ],
+   "parent": "link5",
+   "child": "link6"
+  }
+ },
+ "flange": [
+  299.95,
+  -65,
+  505.05
+ ],
+ "elbow_offset_y": -65,
+ "wrist_centre": [
+  229.95,
+  -65,
+  505.05
+ ],
+ "D_BASE": 30.0,
+ "D_ELBOW": 55.0,
+ "L_BASE": 220.0,
+ "L_ARM": 230.05,
+ "L_FOREARM": 199.95,
+ "L_WRIST": 70.0
+}

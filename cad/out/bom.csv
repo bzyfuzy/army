@@ -1,0 +1,63 @@
+PID,Qty,Kind,Description,Material,Process / profile,Mass each [g],Filament each [g],Print time each [h],Print bbox [mm],Link,Maturity,Notes
+PUR-J1-UNIT,1,purchased,"J1 strain-wave unit, size 17 (hd17_50)",steel,,650,,,,base,L1,ASSUMED envelope; replace with vendor drawing (A1)
+PUR-J1-MOTOR,1,purchased,J1 motor (cl17: StepperOnline 17HS24-2104-ME1K / -D-E1000 closed-loop NEMA17 (0.65 Nm hold)),steel,,550,,,,base,L1,
+P-J1-BELL,1,printed,J1 motor bell (nema17 -> unit 17),pa_cf,"structural: 6 walls, 40% gyroid",41,41,1.5,82x82x25,base,L2,fixed-ring bolts through steel sleeves
+M-BASE-PLATE,1,metal,Base plate,al6061,laser/waterjet 8 mm + drill/tap,766,,,,base,L2,4x M6 floor mounting; M4 tapped for base-shell tabs
+M-STANDOFF,4,metal,"J1 standoff Ø10, M5 tapped both ends (x4, shown together)",al6061,"Ø10 bar, cut 87.5 mm, tap M5",19,,,,base,L2,
+M-J1-PLATE,1,metal,J1 fixed plate,al6061,laser 6 mm,337,,,,base,L2,
+P-BASE-SHELL,4,printed,Base shell quadrant (identical x4),asa,"shell: 3 walls, 15% gyroid",26,26,1.1,85x86x94,base,L2,square chamfered housing; recessed window per face; tongue/groove seams; 2x M4 tabs
+M-TURNTABLE,1,metal,Turntable (J1 output),al6061,laser 8 mm + counterbore + red anodise,427,,,,link1,L2,
+PUR-J2-UNIT,1,purchased,"J2 strain-wave unit, size 20 (hd20_50)",steel,,950,,,,link1,L1,ASSUMED envelope; replace with vendor drawing (A1)
+PUR-J2-MOTOR,1,purchased,"J2 motor (cl23_bk: StepperOnline 23E1KBK20-20 P-series closed-loop NEMA23, 2 Nm, 24 V brake)",steel,,1060,,,,link1,L1,
+P-J2-BELL,1,printed,J2 motor bell (nema23 -> unit 20),pa_cf,"structural: 6 walls, 40% gyroid",46,46,1.6,93x93x29,link1,L2,fixed-ring bolts through steel sleeves
+M-YOKE-R,1,metal,"Shoulder tower (carries J2 unit, single-sided)",al6061,cut from 6 mm aluminium angle or laser + bend + red anodise,164,,,,link1,L2,
+M-UA-HUB,1,metal,"Upper-arm root hub (J2 output, cantilever, tube clamp)",al6061,CNC milled 6061 + red anodise,493,,,,link2,L2,split clamp 2x M5 + radial Ø4 dowel through tube
+P-J2-COVER-1,1,printed,J2 motor cover segment 1/2,asa,"shell: 3 walls, 15% gyroid",33,33,1.3,98x98x77,link1,L2,3x M3 radial into heat-set inserts in bell rim (segment 1)
+P-J2-COVER-2,1,printed,J2 motor cover segment 2/2,asa,"shell: 3 walls, 15% gyroid",44,44,1.7,98x98x82,link1,L2,3x M3 radial into heat-set inserts in bell rim (segment 1)
+PUR-J3-UNIT,1,purchased,"J3 strain-wave unit, size 17 (hd17_50)",steel,,650,,,,link2,L1,ASSUMED envelope; replace with vendor drawing (A1)
+PUR-J3-MOTOR,1,purchased,J3 motor (cl17: StepperOnline 17HS24-2104-ME1K / -D-E1000 closed-loop NEMA17 (0.65 Nm hold)),steel,,550,,,,link2,L1,
+P-J3-BELL,1,printed,J3 motor bell (nema17 -> unit 17),pa_cf,"structural: 6 walls, 40% gyroid",41,41,1.5,82x82x25,link2,L2,fixed-ring bolts through steel sleeves
+M-UA-TUBE,1,metal,"Upper-arm tube Ø40x2 6061-T6, L=161.4",al6061,cut from stock + 2 radial Ø4 dowel holes,104,,,,link2,L2,
+M-UA-ELBOW,1,metal,Elbow collar + J3 plate,al6061,CNC milled 6061 + red anodise,263,,,,link2,L2,
+P-J3-COVER,1,printed,J3 motor cover segment 1/1,asa,"shell: 3 walls, 15% gyroid",41,41,1.6,87x87x89,link2,L2,3x M3 radial into heat-set inserts in bell rim (segment 1)
+P-UA-SHELL-1L,1,printed,"Upper-arm cover section 1/2, half L",asa,"shell: 3 walls, 15% gyroid",20,20,0.9,65x50x23,link2,L2,"pill profile, internal cable channel; 2x M3 across split per end"
+P-UA-SHELL-1R,1,printed,"Upper-arm cover section 1/2, half R",asa,"shell: 3 walls, 15% gyroid",20,20,0.9,65x50x23,link2,L2,"pill profile, internal cable channel; 2x M3 across split per end"
+P-UA-SHELL-2L,1,printed,"Upper-arm cover section 2/2, half L",asa,"shell: 3 walls, 15% gyroid",20,20,0.9,65x50x23,link2,L2,"pill profile, internal cable channel; 2x M3 across split per end"
+P-UA-SHELL-2R,1,printed,"Upper-arm cover section 2/2, half R",asa,"shell: 3 walls, 15% gyroid",20,20,0.9,65x50x23,link2,L2,"pill profile, internal cable channel; 2x M3 across split per end"
+PUR-J4-UNIT,1,purchased,"J4 strain-wave unit, size 14 (hd14_30)",steel,,450,,,,link3,L1,ASSUMED envelope; replace with vendor drawing (A1)
+PUR-J4-MOTOR,1,purchased,J4 motor (cl17: StepperOnline 17HS24-2104-ME1K / -D-E1000 closed-loop NEMA17 (0.65 Nm hold)),steel,,550,,,,link3,L1,
+P-J4-BELL,1,printed,J4 motor bell (nema17 -> unit 14),pa_cf,"structural: 6 walls, 40% gyroid",31,31,1.2,72x72x25,link3,L2,fixed-ring bolts through steel sleeves
+M-FA-BOX,1,metal,"Forearm rear box (J3 output, carries J4)",al6061,"CNC milled from solid, or 4 laser plates bolted+doweled + red anodise",451,,,,link3,L2,open sides closed by printed covers (TODO)
+M-FA-LINK,1,metal,"Forearm link (J4 output), hollow",al6061,lathe from Ø60 bar + red anodise,101,,,,link4,L2,
+P-FA-SHELL-1L,1,printed,"Forearm cover section 1/1, half L",asa,"shell: 3 walls, 15% gyroid",12,12,0.6,49x53x17,link4,L2,"pill profile, internal cable channel; 2x M3 across split per end"
+P-FA-SHELL-1R,1,printed,"Forearm cover section 1/1, half R",asa,"shell: 3 walls, 15% gyroid",12,12,0.6,49x53x17,link4,L2,"pill profile, internal cable channel; 2x M3 across split per end"
+PUR-J5-UNIT,1,purchased,"J5 strain-wave unit, size 14 (hd14_30)",steel,,450,,,,link4,L1,ASSUMED envelope; replace with vendor drawing (A1)
+PUR-J5-MOTOR,1,purchased,"J5 motor (cl17s: NEMA17 closed-loop stepper, 48 mm body, encoder)",steel,,450,,,,link4,L1,
+P-J5-BELL,1,printed,J5 motor bell (nema17 -> unit 14),pa_cf,"structural: 6 walls, 40% gyroid",31,31,1.2,72x72x25,link4,L2,fixed-ring bolts through steel sleeves
+P-WRIST-A,1,printed,Wrist housing A (forearm link -> joint),pa_cf,"structural: 6 walls, 40% gyroid",26,26,1.0,12x60x52,link4,L2,4x M4 into forearm link through steel sleeves; 2x M4 + 2x Ø4 dowel to B
+P-WRIST-B,1,printed,Wrist housing B (J5 fixed side),pa_cf,"structural: 6 walls, 40% gyroid",44,44,1.5,88x76x58,link4,L2,
+P-J5-COVER-1,1,printed,J5 motor cover segment 1/2,asa,"shell: 3 walls, 15% gyroid",15,15,0.8,77x77x47,link4,L2,3x M3 radial into heat-set inserts in bell rim (segment 1)
+P-J5-COVER-2,1,printed,J5 motor cover segment 2/2,asa,"shell: 3 walls, 15% gyroid",23,23,1.0,77x77x52,link4,L2,3x M3 radial into heat-set inserts in bell rim (segment 1)
+PUR-J6-PG,1,purchased,J6 planetary 19.2:1 (PG19 envelope),steel,,170,,,,link5,L1,
+PUR-J6-MOTOR,1,purchased,J6 motor (s17p),steel,,200,,,,link5,L1,
+P-J6-CRADLE,1,printed,J6 cradle (J5 output -> J6 gearbox),pa_cf,"structural: 6 walls, 40% gyroid",32,32,1.2,84x60x55,link5,L2,verify by FEA: 1.7 Nm J5 + payload bending
+M-TOOL-FLANGE,1,metal,Tool flange ISO 9409-1-31.5-4-M5,al6061,"lathe 6061, keyed/clamped to Ø8 shaft",44,,,,link6,L2,
+FAST,28,fastener,ISO 4762 M3 (length per hub) 12.9,steel 12.9 / A2,,,,,,,std,J1 output disc -> hub; J3 output disc -> hub; J4 output disc -> hub; J5 output disc -> hub
+FAST,4,fastener,ISO 4762 M3x10 12.9,steel 12.9 / A2,,,,,,,std,PG gearbox -> cradle
+FAST,16,fastener,ISO 4762 M3x12 12.9,steel 12.9 / A2,,,,,,,std,J1 motor -> bell; J3 motor -> bell; J4 motor -> bell; J5 motor -> bell
+FAST,28,fastener,ISO 4762 M3x20 12.9,steel 12.9 / A2,,,,,,,std,J1 bell/plate -> unit fixed ring; J3 bell/plate -> unit fixed ring; J4 bell/plate -> unit fixed ring; J5 bell/plate -> unit fixed ring
+FAST,12,fastener,ISO 4762 M3x25 + heat-set insert,steel 12.9 / A2,,,,,,,std,Forearm cover halves; Upper-arm cover halves
+FAST,8,fastener,ISO 4762 M4 (length per hub) 12.9,steel 12.9 / A2,,,,,,,std,J2 output disc -> hub
+FAST,4,fastener,ISO 4762 M4x16 12.9 + sleeve,steel 12.9 / A2,,,,,,,std,forearm link -> wrist A
+FAST,8,fastener,ISO 4762 M4x20 12.9,steel 12.9 / A2,,,,,,,std,J2 bell/plate -> unit fixed ring
+FAST,2,fastener,ISO 4762 M4x60 12.9 + ISO 4032 nut,steel 12.9 / A2,,,,,,,std,wrist A -> B
+FAST,12,fastener,ISO 4762 M5x12 12.9,steel 12.9 / A2,,,,,,,std,shoulder tower foot -> turntable; standoffs to base plate / J1 plate
+FAST,4,fastener,ISO 4762 M5x12 12.9 + ISO 4032 nut,steel 12.9 / A2,,,,,,,std,J2 motor -> bell
+FAST,4,fastener,ISO 4762 M5x25 12.9 + nut,steel 12.9 / A2,,,,,,,std,"tube clamps (hub, elbow)"
+FAST,9,fastener,ISO 7380 M3x6 button + M3 heat-set insert,steel 12.9 / A2,,,,,,,std,J2 cover; J3 cover; J5 cover
+FAST,8,fastener,ISO 7380 M4x8 button,steel 12.9 / A2,,,,,,,std,base shell tabs -> base plate
+FAST,10,fastener,ISO 8734 dowel 4x12 m6,steel 12.9 / A2,,,,,,,std,J1 output disc -> hub; J2 output disc -> hub; J3 output disc -> hub; J4 output disc -> hub; J5 output disc -> hub
+FAST,2,fastener,ISO 8734 dowel 4x16 m6,steel 12.9 / A2,,,,,,,std,wrist A -> B
+FAST,2,fastener,ISO 8734 dowel 4x50 m6,steel 12.9 / A2,,,,,,,std,tube cross-pins
+FAST,28,fastener,Steel compression sleeve M3 x 8 mm,steel 12.9 / A2,,,,,,,std,J1 bell; J3 bell; J4 bell; J5 bell
+FAST,8,fastener,Steel compression sleeve M4 x 8 mm,steel 12.9 / A2,,,,,,,std,J2 bell

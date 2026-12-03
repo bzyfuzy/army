@@ -1,0 +1,303 @@
+{
+ "PUR-J1-UNIT": {
+  "link": "base",
+  "kind": "purchased",
+  "name": "J1 strain-wave unit, size 17 (hd17_50)",
+  "material": "steel",
+  "maturity": "L1"
+ },
+ "PUR-J1-MOTOR": {
+  "link": "base",
+  "kind": "purchased",
+  "name": "J1 motor (cl17: StepperOnline 17HS24-2104-ME1K / -D-E1000 closed-loop NEMA17 (0.65 Nm hold))",
+  "material": "steel",
+  "maturity": "L1"
+ },
+ "P-J1-BELL": {
+  "link": "base",
+  "kind": "printed",
+  "name": "J1 motor bell (nema17 -> unit 17)",
+  "material": "pa_cf",
+  "maturity": "L2"
+ },
+ "M-BASE-PLATE": {
+  "link": "base",
+  "kind": "metal",
+  "name": "Base plate",
+  "material": "al6061",
+  "maturity": "L2"
+ },
+ "M-STANDOFF": {
+  "link": "base",
+  "kind": "metal",
+  "name": "J1 standoff \u00d810, M5 tapped both ends (x4, shown together)",
+  "material": "al6061",
+  "maturity": "L2"
+ },
+ "M-J1-PLATE": {
+  "link": "base",
+  "kind": "metal",
+  "name": "J1 fixed plate",
+  "material": "al6061",
+  "maturity": "L2"
+ },
+ "P-BASE-SHELL": {
+  "link": "base",
+  "kind": "printed",
+  "name": "Base shell quadrant (identical x4)",
+  "material": "asa",
+  "maturity": "L2"
+ },
+ "M-TURNTABLE": {
+  "link": "link1",
+  "kind": "metal",
+  "name": "Turntable (J1 output)",
+  "material": "al6061",
+  "maturity": "L2"
+ },
+ "PUR-J2-UNIT": {
+  "link": "link1",
+  "kind": "purchased",
+  "name": "J2 strain-wave unit, size 20 (hd20_50)",
+  "material": "steel",
+  "maturity": "L1"
+ },
+ "PUR-J2-MOTOR": {
+  "link": "link1",
+  "kind": "purchased",
+  "name": "J2 motor (cl23_bk: StepperOnline 23E1KBK20-20 P-series closed-loop NEMA23, 2 Nm, 24 V brake)",
+  "material": "steel",
+  "maturity": "L1"
+ },
+ "P-J2-BELL": {
+  "link": "link1",
+  "kind": "printed",
+  "name": "J2 motor bell (nema23 -> unit 20)",
+  "material": "pa_cf",
+  "maturity": "L2"
+ },
+ "M-YOKE-R": {
+  "link": "link1",
+  "kind": "metal",
+  "name": "Shoulder tower (carries J2 unit, single-sided)",
+  "material": "al6061",
+  "maturity": "L2"
+ },
+ "M-UA-HUB": {
+  "link": "link2",
+  "kind": "metal",
+  "name": "Upper-arm root hub (J2 output, cantilever, tube clamp)",
+  "material": "al6061",
+  "maturity": "L2"
+ },
+ "P-J2-COVER-1": {
+  "link": "link1",
+  "kind": "printed",
+  "name": "J2 motor cover segment 1/2",
+  "material": "asa",
+  "maturity": "L2"
+ },
+ "P-J2-COVER-2": {
+  "link": "link1",
+  "kind": "printed",
+  "name": "J2 motor cover segment 2/2",
+  "material": "asa",
+  "maturity": "L2"
+ },
+ "PUR-J3-UNIT": {
+  "link": "link2",
+  "kind": "purchased",
+  "name": "J3 strain-wave unit, size 17 (hd17_50)",
+  "material": "steel",
+  "maturity": "L1"
+ },
+ "PUR-J3-MOTOR": {
+  "link": "link2",
+  "kind": "purchased",
+  "name": "J3 motor (cl17: StepperOnline 17HS24-2104-ME1K / -D-E1000 closed-loop NEMA17 (0.65 Nm hold))",
+  "material": "steel",
+  "maturity": "L1"
+ },
+ "P-J3-BELL": {
+  "link": "link2",
+  "kind": "printed",
+  "name": "J3 motor bell (nema17 -> unit 17)",
+  "material": "pa_cf",
+  "maturity": "L2"
+ },
+ "M-UA-TUBE": {
+  "link": "link2",
+  "kind": "metal",
+  "name": "Upper-arm tube \u00d840x2 6061-T6, L=161.4",
+  "material": "al6061",
+  "maturity": "L2"
+ },
+ "M-UA-ELBOW": {
+  "link": "link2",
+  "kind": "metal",
+  "name": "Elbow collar + J3 plate",
+  "material": "al6061",
+  "maturity": "L2"
+ },
+ "P-J3-COVER": {
+  "link": "link2",
+  "kind": "printed",
+  "name": "J3 motor cover segment 1/1",
+  "material": "asa",
+  "maturity": "L2"
+ },
+ "P-UA-SHELL-1L": {
+  "link": "link2",
+  "kind": "printed",
+  "name": "Upper-arm cover section 1/2, half L",
+  "material": "asa",
+  "maturity": "L2"
+ },
+ "P-UA-SHELL-1R": {
+  "link": "link2",
+  "kind": "printed",
+  "name": "Upper-arm cover section 1/2, half R",
+  "material": "asa",
+  "maturity": "L2"
+ },
+ "P-UA-SHELL-2L": {
+  "link": "link2",
+  "kind": "printed",
+  "name": "Upper-arm cover section 2/2, half L",
+  "material": "asa",
+  "maturity": "L2"
+ },
+ "P-UA-SHELL-2R": {
+  "link": "link2",
+  "kind": "printed",
+  "name": "Upper-arm cover section 2/2, half R",
+  "material": "asa",
+  "maturity": "L2"
+ },
+ "PUR-J4-UNIT": {
+  "link": "link3",
+  "kind": "purchased",
+  "name": "J4 strain-wave unit, size 14 (hd14_30)",
+  "material": "steel",
+  "maturity": "L1"
+ },
+ "PUR-J4-MOTOR": {
+  "link": "link3",
+  "kind": "purchased",
+  "name": "J4 motor (cl17: StepperOnline 17HS24-2104-ME1K / -D-E1000 closed-loop NEMA17 (0.65 Nm hold))",
+  "material": "steel",
+  "maturity": "L1"
+ },
+ "P-J4-BELL": {
+  "link": "link3",
+  "kind": "printed",
+  "name": "J4 motor bell (nema17 -> unit 14)",
+  "material": "pa_cf",
+  "maturity": "L2"
+ },
+ "M-FA-BOX": {
+  "link": "link3",
+  "kind": "metal",
+  "name": "Forearm rear box (J3 output, carries J4)",
+  "material": "al6061",
+  "maturity": "L2"
+ },
+ "M-FA-LINK": {
+  "link": "link4",
+  "kind": "metal",
+  "name": "Forearm link (J4 output), hollow",
+  "material": "al6061",
+  "maturity": "L2"
+ },
+ "P-FA-SHELL-1L": {
+  "link": "link4",
+  "kind": "printed",
+  "name": "Forearm cover section 1/1, half L",
+  "material": "asa",
+  "maturity": "L2"
+ },
+ "P-FA-SHELL-1R": {
+  "link": "link4",
+  "kind": "printed",
+  "name": "Forearm cover section 1/1, half R",
+  "material": "asa",
+  "maturity": "L2"
+ },
+ "PUR-J5-UNIT": {
+  "link": "link4",
+  "kind": "purchased",
+  "name": "J5 strain-wave unit, size 14 (hd14_30)",
+  "material": "steel",
+  "maturity": "L1"
+ },
+ "PUR-J5-MOTOR": {
+  "link": "link4",
+  "kind": "purchased",
+  "name": "J5 motor (cl17s: NEMA17 closed-loop stepper, 48 mm body, encoder)",
+  "material": "steel",
+  "maturity": "L1"
+ },
+ "P-J5-BELL": {
+  "link": "link4",
+  "kind": "printed",
+  "name": "J5 motor bell (nema17 -> unit 14)",
+  "material": "pa_cf",
+  "maturity": "L2"
+ },
+ "P-WRIST-A": {
+  "link": "link4",
+  "kind": "printed",
+  "name": "Wrist housing A (forearm link -> joint)",
+  "material": "pa_cf",
+  "maturity": "L2"
+ },
+ "P-WRIST-B": {
+  "link": "link4",
+  "kind": "printed",
+  "name": "Wrist housing B (J5 fixed side)",
+  "material": "pa_cf",
+  "maturity": "L2"
+ },
+ "P-J5-COVER-1": {
+  "link": "link4",
+  "kind": "printed",
+  "name": "J5 motor cover segment 1/2",
+  "material": "asa",
+  "maturity": "L2"
+ },
+ "P-J5-COVER-2": {
+  "link": "link4",
+  "kind": "printed",
+  "name": "J5 motor cover segment 2/2",
+  "material": "asa",
+  "maturity": "L2"
+ },
+ "PUR-J6-PG": {
+  "link": "link5",
+  "kind": "purchased",
+  "name": "J6 planetary 19.2:1 (PG19 envelope)",
+  "material": "steel",
+  "maturity": "L1"
+ },
+ "PUR-J6-MOTOR": {
+  "link": "link5",
+  "kind": "purchased",
+  "name": "J6 motor (s17p)",
+  "material": "steel",
+  "maturity": "L1"
+ },
+ "P-J6-CRADLE": {
+  "link": "link5",
+  "kind": "printed",
+  "name": "J6 cradle (J5 output -> J6 gearbox)",
+  "material": "pa_cf",
+  "maturity": "L2"
+ },
+ "M-TOOL-FLANGE": {
+  "link": "link6",
+  "kind": "metal",
+  "name": "Tool flange ISO 9409-1-31.5-4-M5",
+  "material": "al6061",
+  "maturity": "L2"
+ }
+}

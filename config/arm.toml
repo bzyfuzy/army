@@ -1,0 +1,150 @@
+# =============================================================================
+# BZY-ARM V1 — master parameter file
+# =============================================================================
+# Single source of truth. calc/ (sizing), cad/ (geometry) and sim/ (URDF/MJCF)
+# are all generated from this file plus config/catalog.toml.
+#
+# Units: SI (m, kg, s, N, rad) unless the key name carries a suffix
+#        (_deg, _dps = deg/s, _dps2 = deg/s^2, _rpm, _mm, _h).
+# Pose convention for worst-case statics: arm fully extended horizontally,
+# wrist straight, J2 axis at x = 0, x increasing toward the tool flange.
+# =============================================================================
+
+[requirements]
+reach = 0.500               # J2 axis -> tool flange face, fully extended (L_ARM + L_FOREARM + L_WRIST) [m]
+payload = 1.0               # RATED payload, valid over the whole declared envelope [kg]
+tool_allowance = 0.25       # gripper/tool mass budget carried IN ADDITION to payload [kg]
+payload_com_axial = 0.050   # payload+tool CoM beyond flange face, along J6 axis [m]
+payload_com_radial = 0.020  # payload+tool CoM radial offset from J6 axis [m]
+tool_gyration_radius = 0.040 # payload+tool radius of gyration about J6 axis [m]
+base_tilt_deg = 3.0         # mounting-surface tilt allowance (creates J1 gravity load)
+g = 9.81
+
+[geometry]
+base_height = 0.220         # L_BASE: mounting face -> J2 axis (CAD: J1 stack + J2 hub sweep clearance)
+shoulder_offset = 0.030     # D_BASE: horizontal J1 axis -> J2 axis, toward the tool (a1)
+elbow_rise = 0.055          # D_ELBOW: J4/forearm axis above the J3 axis (in the arm plane)
+wrist_length = 0.070        # J5 axis -> flange face (d6); set by J5/J6 drive package
+upper_arm_share = 0.535     # L2 / (reach - wrist_length)
+tube_clamp_length = 0.030   # length of each tube end held inside a joint housing clamp
+# Drive CoM positions (stator side) along the extended arm:
+j3_drive_offset = -0.010    # relative to J3 axis (negative = toward shoulder)
+j4_drive_pos = 0.045        # from J3 axis, along forearm (J4 drive sits at forearm rear)
+j5_drive_pos = -0.010       # relative to J5 axis (stator rides on J4 output)
+j6_drive_pos = 0.030        # from J5 axis toward flange (stator rides on J5 output)
+
+[joint_limits_deg]          # [min, max]; consumed by URDF/MJCF and MotionCore config
+J1 = [-170.0, 170.0]
+J2 = [-100.0, 100.0]        # 0 = upper arm vertical
+J3 = [-140.0, 140.0]        # 0 = forearm PERPENDICULAR to upper arm (CAD home pose); final limits from collision sweep (Phase 10)
+J4 = [-180.0, 180.0]
+J5 = [-120.0, 120.0]
+J6 = [-360.0, 360.0]
+
+# Design motion targets at the joint OUTPUT. Speeds are deliberately modest:
+# this is a printed-structure arm; stiffness/vibration, not motor power, limits
+# useful speed. Accelerations = speed reached in ~0.3 s.
+# J1-J3 limited to 72 deg/s = 600 rpm stepper through 50:1 strain-wave (see docs/04).
+[motion]
+speed_dps  = { J1 = 72.0,  J2 = 60.0,  J3 = 72.0,  J4 = 120.0, J5 = 120.0, J6 = 180.0 }
+accel_dps2 = { J1 = 240.0, J2 = 200.0, J3 = 240.0, J4 = 400.0, J5 = 400.0, J6 = 600.0 }
+friction   = { J1 = 0.8,   J2 = 1.0,   J3 = 0.6,   J4 = 0.25,  J5 = 0.25,  J6 = 0.15 }  # [Nm] seals+bearings+cable drag at output (assumed)
+mean_speed_rpm = 5.0        # mean output speed for bearing-life calculation
+
+[safety]
+sf_continuous = 1.25        # on worst-case static hold torque vs continuous rating
+sf_peak = 1.5               # on (gravity + inertial + friction) vs peak rating
+sf_brake = 1.5              # J2/J3 brake holding torque vs worst-case gravity torque
+structural_dyn_factor = 2.0 # dynamic amplification applied to gravity loads for stress
+sf_yield_metal = 3.0        # minimum yield SF for metal parts (after dyn factor)
+min_bearing_L10h = 10000.0  # minimum basic rating life [h]
+max_flange_deflection_mm = 2.0   # static, rated payload, worst pose (before compensation)
+max_lost_motion_mm = 1.0         # backlash-induced lost motion at flange
+
+[structure.upper_arm]
+profile = "round_tube"
+od = 0.040
+wall = 0.0020
+material = "al6061_t6"
+shell_mass = 0.150          # printed covers / cable channels on this link
+
+[structure.forearm]
+profile = "round_tube"
+od = 0.032
+wall = 0.0020
+material = "al6061_t6"
+shell_mass = 0.100
+
+# Joint-housing masses NOT included in drive mass (printed shells + metal hubs + bearings + fasteners)
+[structure.housings]
+shoulder = 0.700            # rides on J1, at J2 axis
+elbow = 0.300               # on upper arm, at J3 axis
+wrist = 0.180               # on J4 output, at J5 axis
+wrist2 = 0.080              # on J5 output (J6 cradle)
+flange = 0.060              # ISO 9409-1-31.5-4-M5 style tool flange, aluminium
+
+[cables]
+linear_mass = 0.08          # [kg/m] daisy-chained CAN-FD + 48 V bus + brake/limit wiring, with sleeve
+
+# Per-joint drivetrain selection: drive and stage are ids in config/catalog.toml.
+# stage = "none" means the drive output couples directly to the joint hub.
+[joints.J1]
+drive = "cl17"
+stage = "hd17_50"
+bearing = "xrb_u17"
+bearing_spacing = 0.0       # crossed-roller: single bearing carries moment
+
+[joints.J2]
+drive = "cl23_bk"
+stage = "hd20_50"
+bearing = "xrb_u20"
+bearing_spacing = 0.090     # yoke: one bearing each side of the upper arm
+
+[joints.J3]
+drive = "cl17"
+stage = "hd17_50"
+bearing = "xrb_u17"
+bearing_spacing = 0.070
+
+[joints.J4]
+drive = "cl17"
+stage = "hd14_30"
+bearing = "xrb_u14"
+bearing_spacing = 0.040
+
+[joints.J5]
+drive = "cl17s"
+stage = "hd14_30"
+bearing = "xrb_u14"
+bearing_spacing = 0.050
+
+[joints.J6]
+drive = "s17p"
+stage = "pg17_19"
+bearing = "b6001"
+bearing_spacing = 0.020
+
+[materials.al6061_t6]
+E = 68.9e9
+G = 26.0e9
+Sy = 276.0e6
+rho = 2700.0
+
+[materials.steel_c45]
+E = 205.0e9
+G = 80.0e9
+Sy = 340.0e6
+rho = 7850.0
+
+# Printed materials: sustained-load allowables are DESIGN ASSUMPTIONS for
+# 0/90 perimeters-dominated parts at 23 C; to be replaced with coupon test data
+# (manufacturing plan, test T0). Creep, not strength, governs printed parts.
+[materials.petg]
+rho = 1270.0
+sustained_bearing_pressure = 3.0e6   # Pa, long-term seat pressure (creep-limited)
+[materials.asa]
+rho = 1070.0
+sustained_bearing_pressure = 3.5e6
+[materials.pa_cf]
+rho = 1150.0
+sustained_bearing_pressure = 8.0e6

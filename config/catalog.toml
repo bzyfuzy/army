@@ -1,0 +1,635 @@
+# =============================================================================
+# BZY-ARM component catalog: drives, external reduction stages, bearings
+# =============================================================================
+# status:
+#   "verified"   - checked against the vendor datasheet/listing (source + date in `source`)
+#   "unverified" - preliminary value, MUST be checked before purchase or freeze
+#   "assumed"    - no datasheet value exists; engineering assumption, to be measured (test plan)
+#
+# DRIVE fields are at the drive's own output, including its built-in reduction:
+#   ratio          built-in reduction (1 for a bare motor)
+#   rated_torque   continuous torque [Nm]. For steppers: USABLE torque at the
+#                  operating speed (pull-out derated), not holding torque.
+#   peak_torque    [Nm]
+#   max_speed_rpm  usable output speed under load at nominal voltage
+#   rotor_inertia  motor-side rotor inertia [kg m^2]; reflected by (ratio*stage)^2
+#   stiffness      torsional stiffness at drive output [Nm/rad]
+#   backlash_arcmin at drive output
+#   frame          mechanical interface; stages list the frames they accept
+# =============================================================================
+
+# ---------------------------------------------------------------- drives -----
+[drive.ak80_64]
+name = "CubeMars AK80-64 integrated BLDC actuator"
+kind = "integrated_bldc"
+frame = "flange"
+ratio = 64.0
+rated_torque = 48.0
+peak_torque = 120.0
+max_speed_rpm = 48.0
+rotor_inertia = 6.0e-5
+stiffness = 4000.0
+backlash_arcmin = 12.0
+mass = 0.850
+diameter = 0.098
+length = 0.0619
+voltage = 48.0
+encoder = "magnetic, single-turn (motor side)"
+interface = "CAN"
+brake = false
+brake_torque = 0.0
+price_usd = 889.9
+status = "partial"
+source = "cubemars.com AK80-64 KV80 page, 2026-12-03; rated 48/peak 120 Nm, 48 rpm@48V, 850 g. stiffness/backlash/inertia assumed"
+
+[drive.ak70_10]
+name = "CubeMars AK70-10 integrated BLDC actuator"
+kind = "integrated_bldc"
+frame = "flange"
+ratio = 10.0
+rated_torque = 8.3
+peak_torque = 24.8
+max_speed_rpm = 148.0
+rotor_inertia = 4.0e-5
+stiffness = 2500.0
+backlash_arcmin = 15.0
+mass = 0.521
+diameter = 0.085
+length = 0.042
+voltage = 24.0
+encoder = "magnetic, single-turn (motor side)"
+interface = "CAN"
+brake = false
+brake_torque = 0.0
+price_usd = 498.9
+status = "partial"
+source = "cubemars.com AK70-10 listing, 2026-12-03 (148 rpm@24V, 310@48V); vendor tables inconsistent; stiffness/backlash assumed"
+
+[drive.ak80_9]
+name = "CubeMars AK80-9 V3.0 KV100"
+kind = "integrated_bldc"
+frame = "flange"
+ratio = 9.0
+rated_torque = 9.0
+peak_torque = 22.0
+max_speed_rpm = 390.0
+rotor_inertia = 6.0e-5
+stiffness = 2500.0
+backlash_arcmin = 15.0
+mass = 0.49
+diameter = 0.098
+length = 0.0385
+voltage = 48.0
+encoder = "magnetic, single-turn (motor side)"
+interface = "CAN"
+brake = false
+brake_torque = 0.0
+price_usd = 479.9
+status = "partial"
+source = "cubemars.com AK80-9 V3.0 page, 2026-12-03; stiffness/backlash/inertia assumed"
+
+[drive.ak60_6]
+name = "CubeMars AK60-6 integrated BLDC actuator"
+kind = "integrated_bldc"
+frame = "flange"
+ratio = 6.0
+rated_torque = 3.0
+peak_torque = 9.0
+max_speed_rpm = 230.0
+rotor_inertia = 2.0e-5
+stiffness = 1500.0
+backlash_arcmin = 18.0
+mass = 0.360
+diameter = 0.080
+length = 0.045
+voltage = 24.0
+encoder = "magnetic, single-turn (motor side)"
+interface = "CAN"
+brake = false
+brake_torque = 0.0
+price_usd = 300.0
+status = "unverified"
+source = "no current (V3) listing found 2026-12-03; treat as unavailable"
+
+[drive.cl17]
+name = "StepperOnline 17HS24-2104-ME1K / -D-E1000 closed-loop NEMA17 (0.65 Nm hold)"
+kind = "closed_loop_stepper"
+frame = "nema17"
+ratio = 1.0
+rated_torque = 0.40          # usable at <=600 rpm (holding ~0.65 Nm)
+peak_torque = 0.55
+max_speed_rpm = 600.0
+rotor_inertia = 1.2e-5
+stiffness = 40.0
+backlash_arcmin = 0.0
+mass = 0.55
+diameter = 0.042
+length = 0.080
+voltage = 24.0
+encoder = "incremental 1000 PPR (4000 CPR)"
+interface = "step/dir via MKS-style CAN driver"
+brake = false
+brake_torque = 0.0
+price_usd = 40.78
+status = "partial"
+source = "oyostepper.com (OMC sister store) 2026-12-03; usable torque at speed assumed 0.40 Nm"
+
+[drive.cl17s]
+name = "NEMA17 closed-loop stepper, 48 mm body, encoder"
+kind = "closed_loop_stepper"
+frame = "nema17"
+ratio = 1.0
+rated_torque = 0.30          # usable at <=600 rpm (holding ~0.45-0.5 Nm)
+peak_torque = 0.42
+max_speed_rpm = 600.0
+rotor_inertia = 8.2e-6
+stiffness = 30.0
+backlash_arcmin = 0.0
+mass = 0.45
+diameter = 0.042
+length = 0.068
+voltage = 24.0
+encoder = "incremental/magnetic on rear"
+interface = "step/dir via MKS-style CAN driver"
+brake = false
+brake_torque = 0.0
+price_usd = 30.0
+status = "unverified"
+
+[drive.cl23_bk]
+name = "StepperOnline 23E1KBK20-20 P-series closed-loop NEMA23, 2 Nm, 24 V brake"
+kind = "closed_loop_stepper"
+frame = "nema23"
+ratio = 1.0
+rated_torque = 1.4           # usable at <=600 rpm (holding ~2.0 Nm)
+peak_torque = 1.9
+max_speed_rpm = 600.0
+rotor_inertia = 4.8e-5
+stiffness = 150.0
+backlash_arcmin = 0.0
+mass = 1.06
+diameter = 0.057
+length = 0.0765
+voltage = 48.0
+encoder = "incremental 1000 PPR"
+interface = "step/dir via CAN driver"
+brake = true
+brake_torque = 2.0
+price_usd = 124.56
+status = "partial"
+source = "oyostepper.com 2026-12-03: 2 Nm hold, 5 A, brake 2 Nm/24 V, 1.06 kg; usable 1.4 Nm at speed assumed"
+
+[drive.cl23]
+name = "NEMA23 closed-loop stepper, 2.0 Nm holding"
+kind = "closed_loop_stepper"
+frame = "nema23"
+ratio = 1.0
+rated_torque = 1.4
+peak_torque = 1.9
+max_speed_rpm = 600.0
+rotor_inertia = 4.8e-5
+stiffness = 150.0
+backlash_arcmin = 0.0
+mass = 1.30
+diameter = 0.057
+length = 0.095
+voltage = 48.0
+encoder = "incremental 1000 PPR"
+interface = "step/dir via CAN driver"
+brake = false
+brake_torque = 0.0
+price_usd = 80.0
+status = "unverified"
+
+# ---------------------------------------------------------------- stages -----
+# External reduction stage between drive and joint hub.
+#   rated_torque / peak_torque : OUTPUT torque limits of the stage itself
+#   printed = true             : load-bearing printed elements -> test-gated (T2 endurance)
+[stage.none]
+name = "direct coupling"
+fits = ["flange", "nema17", "nema23"]
+ratio = 1.0
+efficiency = 1.0
+rated_torque = 1.0e9
+peak_torque = 1.0e9
+backlash_arcmin = 0.0
+stiffness = 1.0e9
+mass = 0.0
+price_usd = 0.0
+printed = false
+status = "verified"
+
+[stage.pg17_19]
+name = "NEMA17 economy planetary gearbox 19:1"
+fits = ["nema17"]
+ratio = 19.2
+efficiency = 0.73
+rated_torque = 3.0
+peak_torque = 5.0
+backlash_arcmin = 60.0
+stiffness = 300.0
+mass = 0.17
+price_usd = 33.72
+printed = false
+status = "partial"
+source = "oyostepper 17HS19-1684S-PG19 (price/mass incl. motor): rated 3 Nm, backlash <=1 deg; peak and stiffness assumed"
+
+[stage.pg17_27]
+name = "NEMA17 economy planetary gearbox 27:1"
+fits = ["nema17"]
+ratio = 26.85
+efficiency = 0.73
+rated_torque = 3.0
+peak_torque = 5.0
+backlash_arcmin = 60.0
+stiffness = 300.0
+mass = 0.22
+price_usd = 35.0
+printed = false
+status = "unverified"
+source = "PG27 not confirmed on vendor site 2026-12-03"
+
+[stage.pg23_20]
+name = "NEMA23 precision planetary gearbox 20:1 (2-stage)"
+fits = ["nema23"]
+ratio = 20.0
+efficiency = 0.90
+rated_torque = 40.0
+peak_torque = 60.0
+backlash_arcmin = 15.0
+stiffness = 4000.0
+mass = 1.00
+price_usd = 120.0
+printed = false
+status = "unverified"
+
+[stage.hd14_50]
+name = "Strain-wave UNIT (integrated crossed-roller output bearing), size 14, 50:1"
+fits = ["nema17", "flange"]
+ratio = 50.0
+efficiency = 0.65
+rated_torque = 5.4
+peak_torque = 18.0
+backlash_arcmin = 1.0
+stiffness = 1500.0
+mass = 0.45
+price_usd = 160.0
+printed = false
+status = "unverified"
+
+[stage.hd11_50]
+name = "Strain-wave (harmonic) component set, size 11, 50:1"
+fits = ["nema17", "flange"]
+ratio = 50.0
+efficiency = 0.60
+rated_torque = 3.5
+peak_torque = 8.9
+backlash_arcmin = 1.0
+stiffness = 800.0
+mass = 0.15
+price_usd = 140.0
+printed = false
+status = "unverified"
+
+[stage.belt_htd5m_3]
+name = "HTD-5M 15 mm belt, 18T:54T aluminium pulleys, 3:1"
+fits = ["flange", "nema17", "nema23"]
+ratio = 3.0
+efficiency = 0.95
+rated_torque = 15.0
+peak_torque = 25.0
+backlash_arcmin = 6.0
+stiffness = 1500.0
+mass = 0.25
+price_usd = 40.0
+printed = false
+status = "assumed"
+
+[stage.cyc_print_15]
+name = "Printed cycloidal 15:1 (PA-CF disc, steel pins/rollers, metal bearings)"
+fits = ["nema17", "nema23", "flange"]
+ratio = 15.0
+efficiency = 0.80
+rated_torque = 6.0
+peak_torque = 12.0
+backlash_arcmin = 20.0
+stiffness = 300.0
+mass = 0.35
+price_usd = 25.0
+printed = true
+status = "assumed"
+
+# -------------------------------------------------------------- bearings -----
+# d, D, B in metres; C, C0 in N.
+[bearing.b6001]
+name = "6001-2RS deep groove"
+kind = "deep_groove"
+d = 0.012
+D = 0.028
+B = 0.008
+C = 5600.0
+C0 = 2370.0
+price_usd = 3.0
+status = "verified"
+source = "NSK 6001 catalog 2026-12-03"
+
+[bearing.b61806]
+name = "61806-2RS thin-section deep groove"
+kind = "deep_groove"
+d = 0.030
+D = 0.042
+B = 0.007
+C = 4490.0
+C0 = 2900.0
+price_usd = 6.0
+status = "unverified"
+
+[bearing.b61808]
+name = "61808-2RS thin-section deep groove"
+kind = "deep_groove"
+d = 0.040
+D = 0.052
+B = 0.007
+C = 4490.0
+C0 = 3750.0
+price_usd = 7.0
+status = "partial"
+source = "SKF 61808 via RS Online UK (NSK 6808: 7.0/5.55 kN); conservative value used"
+
+[bearing.crb_base]
+name = "THK RB5013 crossed roller 50x80x13"
+kind = "crossed_roller"
+d = 0.050
+D = 0.080
+B = 0.013
+C = 16700.0
+C0 = 20900.0
+moment_rating = 150.0        # allowable moment [Nm]
+price_usd = 60.0
+status = "partial"
+
+# ------------------------------------------- low-backlash stages (added) -----
+# Strain-wave values below follow the size-class pattern of the CSF component-set
+# catalog (rated torque at 2000 rpm input, repeated-peak torque, K1-region
+# stiffness). Clone units (e.g. LHSG/LCSG class) must be re-verified per vendor.
+source = "THK catalog 510E: C 16.7 kN, C0 20.9 kN, 0.27 kg; moment_rating kept at a conservative assumed 150 Nm (catalog formula gives ~670 Nm, unconfirmed)"
+
+[stage.hd20_50]
+name = "Strain-wave UNIT (integrated crossed-roller output bearing), size 20, 50:1"
+fits = ["nema23", "nema17", "flange"]
+ratio = 50.0
+efficiency = 0.70
+rated_torque = 33.0
+peak_torque = 73.0
+backlash_arcmin = 1.0
+stiffness = 13000.0
+mass = 0.95
+price_usd = 250.0
+printed = false
+status = "unverified"
+
+[stage.hd17_50]
+name = "Strain-wave UNIT (integrated crossed-roller output bearing), size 17, 50:1"
+fits = ["nema23", "nema17", "flange"]
+ratio = 50.0
+efficiency = 0.68
+rated_torque = 16.0
+peak_torque = 34.0
+backlash_arcmin = 1.0
+stiffness = 6700.0
+mass = 0.65
+price_usd = 200.0
+printed = false
+status = "unverified"
+
+[stage.hd14_30]
+name = "Strain-wave UNIT (integrated crossed-roller output bearing), size 14, 30:1"
+fits = ["nema17", "flange"]
+ratio = 30.0
+efficiency = 0.70
+rated_torque = 4.0
+peak_torque = 9.0
+backlash_arcmin = 1.5
+stiffness = 1300.0
+mass = 0.45
+price_usd = 160.0
+printed = false
+status = "unverified"
+
+[stage.hd11_30]
+name = "Strain-wave component set, size 11, 30:1"
+fits = ["nema17", "flange"]
+ratio = 30.0
+efficiency = 0.65
+rated_torque = 2.2
+peak_torque = 5.0
+backlash_arcmin = 1.5
+stiffness = 700.0
+mass = 0.15
+price_usd = 140.0
+printed = false
+status = "unverified"
+
+[drive.mj5208]
+name = "mjbots mj5208 bare BLDC + moteus controller + output absolute encoder"
+kind = "bldc_bare"
+frame = "flange"
+ratio = 1.0
+rated_torque = 0.35
+peak_torque = 1.0
+max_speed_rpm = 2000.0
+rotor_inertia = 6.0e-5
+stiffness = 30.0
+backlash_arcmin = 0.0
+mass = 0.30
+diameter = 0.063
+length = 0.035
+voltage = 24.0
+encoder = "on-axis magnetic (motor) + output absolute"
+interface = "CAN-FD (moteus)"
+brake = false
+brake_torque = 0.0
+price_usd = 190.0
+status = "unverified"
+
+# ---------------------------------------------- researched additions -----
+[stage.pg17_51]
+name = "NEMA17 economy planetary 50.9:1 (17HS19-1684S-PG51)"
+fits = ["nema17"]
+ratio = 50.9
+efficiency = 0.70
+rated_torque = 4.0
+peak_torque = 6.0
+backlash_arcmin = 60.0
+stiffness = 300.0
+mass = 0.22
+price_usd = 36.01
+printed = false
+status = "partial"
+source = "oyostepper 2026-12-03: rated 4 Nm, backlash <=1 deg; peak/stiffness assumed"
+
+[stage.pg23_10]
+name = "NEMA23 PLE-series planetary 10:1 (TQEG23-G10-D10)"
+fits = ["nema23"]
+ratio = 10.0
+efficiency = 0.96
+rated_torque = 10.0
+peak_torque = 20.0
+backlash_arcmin = 15.0
+stiffness = 3000.0
+mass = 0.60
+price_usd = 55.32
+printed = false
+status = "partial"
+source = "oyostepper 2026-12-03: rated 10 Nm, <=15 arcmin, 96 %; peak ('moment') ambiguous; mass/stiffness assumed"
+
+[drive.x6_60]
+name = "MyActuator RMD-X6-60 (V4) integrated BLDC, dual absolute encoder"
+kind = "integrated_bldc"
+frame = "flange"
+ratio = 19.612
+rated_torque = 20.0
+peak_torque = 60.0
+max_speed_rpm = 153.0
+rotor_inertia = 1.5e-5
+stiffness = 3000.0
+backlash_arcmin = 10.0
+mass = 0.82
+diameter = 0.080
+length = 0.060
+voltage = 48.0
+encoder = "dual absolute 17/17-bit (motor + output)"
+interface = "EtherCAT + CAN"
+brake = false
+brake_torque = 0.0
+price_usd = 500.0
+status = "partial"
+source = "MyActuator V4 manual 2026-12-03 (rated torque moderate confidence); price/dims/stiffness/backlash assumed"
+
+[drive.x8_120]
+name = "MyActuator RMD-X8-120 (V4) integrated BLDC, dual absolute encoder"
+kind = "integrated_bldc"
+frame = "flange"
+ratio = 19.612
+rated_torque = 20.0
+peak_torque = 120.0
+max_speed_rpm = 127.0
+rotor_inertia = 4.0e-5
+stiffness = 4000.0
+backlash_arcmin = 10.0
+mass = 1.40
+diameter = 0.096
+length = 0.076
+voltage = 48.0
+encoder = "dual absolute 17/17-bit (motor + output)"
+interface = "EtherCAT + CAN"
+brake = false
+brake_torque = 0.0
+price_usd = 645.0
+status = "partial"
+source = "MyActuator V4 manual; 96x76 mm and $645 (backorder) from retailers 2026-12-03; stiffness/backlash assumed"
+
+[drive.ak45_36]
+name = "CubeMars AK45-36 V3.0"
+kind = "integrated_bldc"
+frame = "flange"
+ratio = 36.0
+rated_torque = 8.0
+peak_torque = 24.0
+max_speed_rpm = 40.0
+rotor_inertia = 5.0e-6
+stiffness = 1500.0
+backlash_arcmin = 15.0
+mass = 0.349
+diameter = 0.055
+length = 0.0565
+voltage = 24.0
+encoder = "magnetic"
+interface = "CAN + UART"
+brake = false
+brake_torque = 0.0
+price_usd = 400.0
+status = "partial"
+source = "openelab.io retailer listing 2026-12-03; price/stiffness/backlash assumed"
+
+[drive.s17p]
+name = "NEMA17 pancake stepper (~23 mm) + output-side magnetic encoder (closed loop via driver)"
+kind = "closed_loop_stepper"
+frame = "nema17"
+ratio = 1.0
+rated_torque = 0.10          # usable at speed (holding ~0.13-0.17 Nm) - assumed
+peak_torque = 0.13
+max_speed_rpm = 600.0
+rotor_inertia = 3.0e-6
+stiffness = 15.0
+backlash_arcmin = 0.0
+mass = 0.20
+diameter = 0.042
+length = 0.035
+voltage = 24.0
+encoder = "magnetic (MT6701/AS5600 class) on rear shaft"
+interface = "step/dir via CAN driver"
+brake = false
+brake_torque = 0.0
+price_usd = 25.0
+status = "unverified"
+
+# Integrated crossed-roller bearings of strain-wave UNITS (CSF-2UH-class, assumed).
+[bearing.xrb_u14]
+name = "Unit 14 integrated crossed-roller output bearing"
+kind = "crossed_roller"
+d = 0.030
+D = 0.070
+B = 0.010
+C = 4700.0
+C0 = 6100.0
+moment_rating = 41.0
+price_usd = 0.0
+status = "assumed"
+
+[bearing.xrb_u17]
+name = "Unit 17 integrated crossed-roller output bearing"
+kind = "crossed_roller"
+d = 0.036
+D = 0.080
+B = 0.011
+C = 6600.0
+C0 = 9800.0
+moment_rating = 64.0
+price_usd = 0.0
+status = "assumed"
+
+[bearing.xrb_u20]
+name = "Unit 20 integrated crossed-roller output bearing"
+kind = "crossed_roller"
+d = 0.044
+D = 0.090
+B = 0.012
+C = 10100.0
+C0 = 15200.0
+moment_rating = 91.0
+price_usd = 0.0
+status = "assumed"
+
+[drive.cl23s_bk]
+name = "StepperOnline 23E1KBK20-12 class: closed-loop NEMA23 1.2 Nm, 56 mm body, 24 V brake"
+kind = "closed_loop_stepper"
+frame = "nema23"
+ratio = 1.0
+rated_torque = 0.84          # usable at <=600 rpm, 70 % of 1.2 Nm holding (assumed)
+peak_torque = 1.2
+max_speed_rpm = 600.0
+rotor_inertia = 2.8e-5
+stiffness = 100.0
+backlash_arcmin = 0.0
+mass = 0.85
+diameter = 0.057
+length = 0.056
+voltage = 24.0
+encoder = "incremental 1000 PPR"
+interface = "step/dir via CAN driver"
+brake = true
+brake_torque = 1.2           # assumed equal to holding torque class; verify
+price_usd = 110.0
+status = "unverified"
+source = "model family seen on omc-stepperonline.com listing titles 2026-12-03; specs not yet read"
