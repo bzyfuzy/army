@@ -8,46 +8,100 @@
 
 | Check | Result | Detail |
 |---|---|---|
-| J2 hub clears turntable through full J2 range | PASS | hub sweep r = 58.4, gap = 6.1 mm (need >= 3.0) |
-| J6 motor clears wrist housing during J5 rotation | PASS | motor rear sweep r = 30.5; housing at 38.0 from J5 axis |
-| J6 motor clears cradle | PASS | gap 2.9 mm |
-| Spherical wrist: J4, J5, J6 axes intersect | PASS | wrist centre (229.9, -65.0, 505.1); D_ELBOW 55, D_BASE 30 mm |
+| J2 hub clears turntable through full J2 range | PASS | hub sweep r = 58.4, gap = 21.1 mm (need >= 3.0) |
+| Spherical wrist envelope: J6 housing inside R5s about J5; wrist columns outside R5s + clearance | PASS | R5s = 40.0 mm, column at 43.0 mm |
+| Harness wrap chamber J1 (base enclosure around the J1 unit) >= bundle + 0.5 | PASS | 36.6 mm radial (bundle Ø6) |
+| Harness wrap chamber J5 (J5 pod around the J5 unit) >= bundle + 0.5 | PASS | 6.6 mm radial (bundle Ø6) |
+| Harness wrap chamber J2 (upper-arm drum around the J2 hub) >= bundle + 0.5 | PASS | 10.6 mm radial (bundle Ø6) |
+| Harness wrap chamber J3 (upper-arm drum around the J3 unit) >= bundle + 0.5 | PASS | 6.6 mm radial (bundle Ø6) |
+| Harness wrap chamber J4 (nose cover around the J4 bearing nose) >= bundle + 0.5 | PASS | 6.6 mm radial (bundle Ø6) |
+| Spherical wrist: J4, J5, J6 axes intersect | PASS | wrist centre (229.9, -73.0, 520.0); D_ELBOW 55, D_BASE 30 mm |
 | Reach J2 axis -> flange equals arm.toml | PASS | L2 + L3 + d6 = 500.00 mm |
-| Base height arm.toml consistent with J1 stack + hub sweep | PASS | needs >= 216.9 mm, have 220.0 |
-| Every printed part <= 100 mm in print orientation | PASS | 23 printed records, largest 98.3 mm |
+| Base height arm.toml consistent with J1 stack + hub sweep | PASS | needs >= 216.9 mm, have 235.0 |
+| Every printed part <= 100 mm in print orientation | PASS | 56 printed records, largest 99.8 mm |
+| Exterior (skin) parts print without supports, or carry a documented exception | PASS | 49 skin parts; 48 support-free (< 1.5 cm2); documented exceptions: P-J6-CAP 8.6 cm2 |
 | Every printed part fits the Voron 0.2 bed | PASS | bed 120.0 mm |
-| No interference between parts (home pose) | PASS | checked in 1 s |
-| Mass audit: J2 gravity torque CAD vs sizing model (±10 %) | PASS | CAD 20.70 Nm vs model 20.59 Nm (+0.5 %) |
-| Mass audit: J3 gravity torque CAD vs sizing model (±10 %) | PASS | CAD 7.28 Nm vs model 7.80 Nm (-6.6 %) |
-| J2 unit output bearing: tilting moment of cantilevered arm (x dyn factor) <= rating | PASS | 2 x 5.1 = 10.2 Nm vs 91 Nm (assumed rating) |
-| J3 unit output bearing: tilting moment of cantilevered forearm (x dyn factor) <= rating | PASS | 2 x 2.3 = 4.6 Nm vs 64 Nm (assumed rating) |
+| No interference between parts (home pose) | PASS | checked in 25 s |
+| J1 rotation: configured limits [-170, +170] collision-free (single-joint sweep) | PASS | free -170.0..+170.0 deg |
+| J2 rotation: configured limits [-100, +100] collision-free (single-joint sweep) | PASS | free -100.0..+100.0 deg |
+| J3 rotation: configured limits [-140, +140] collision-free (single-joint sweep) | PASS | free -140.0..+140.0 deg |
+| J4 rotation: configured limits [-180, +180] collision-free (single-joint sweep) | PASS | free -180.0..+180.0 deg |
+| J5 rotation: configured limits [-100, +100] collision-free (single-joint sweep) | PASS | free -100.0..+100.0 deg |
+| J6 rotation: configured limits [-360, +360] collision-free (single-joint sweep) | PASS | free -360.0..+360.0 deg |
+| Service access: J6 motor connector / motor (at J5 = +90 deg) | PASS | 1 part(s) removed 30 mm along their axis |
+| Service access: J2 output bolts (hub) | PASS | 1 part(s) removed 12 mm along their axis |
+| Service access: J4 motor / encoder (rear cover) | PASS | 1 part(s) removed 25 mm along their axis |
+| Service access: J2 motor / encoder (pod) | PASS | 5 part(s) removed 128 mm along their axis |
+| Service access: J3 motor / encoder (pod) | PASS | 2 part(s) removed 91 mm along their axis |
+| Service access: J5 motor / encoder (pod) | PASS | 2 part(s) removed 106 mm along their axis |
+| Mass audit: J2 gravity torque CAD vs sizing model (±10 %) | PASS | CAD 22.16 Nm vs model 20.31 Nm (+9.1 %) |
+| Mass audit: J3 gravity torque CAD vs sizing model (±10 %) | PASS | CAD 7.32 Nm vs model 7.29 Nm (+0.4 %) |
+| J4 drive CoM: CAD vs arm.toml j4_drive_pos (±5 mm) | PASS | CAD -6.3 mm vs model -6.0 mm from the J3 axis |
+| J2 unit output bearing: tilting moment of cantilevered arm (x dyn factor) <= rating | PASS | 2 x 8.1 = 16.1 Nm vs 91 Nm (assumed rating) |
+| J3 unit output bearing: tilting moment of cantilevered forearm (x dyn factor) <= rating | PASS | 2 x 3.9 = 7.8 Nm vs 64 Nm (assumed rating) |
 
 ## Printed parts
 
-| PID | Qty | Material | Print bbox [mm] | ≤100 | Filament [g] | Est. time [h] | Orientation |
-|---|---|---|---|---|---|---|---|
-| P-J1-BELL | 1 | pa_cf | 81.9 × 81.9 × 24.5 | yes | 41 | 1.5 | Flange face on bed, axis vertical (bores print round; no supports) |
-| P-BASE-SHELL | 4 | asa | 85.0 × 86.5 × 93.5 | yes | 26 | 1.1 | Base edge on bed, seams vertical |
-| P-J2-BELL | 1 | pa_cf | 92.9 × 92.9 × 28.5 | yes | 46 | 1.6 | Flange face on bed, axis vertical (bores print round; no supports) |
-| P-J2-COVER-1 | 1 | asa | 98.3 × 98.3 × 77.2 | yes | 33 | 1.3 | Open end on bed |
-| P-J2-COVER-2 | 1 | asa | 98.3 × 98.3 × 82.2 | yes | 44 | 1.7 | Closed end up |
-| P-J3-BELL | 1 | pa_cf | 81.9 × 81.9 × 24.5 | yes | 41 | 1.5 | Flange face on bed, axis vertical (bores print round; no supports) |
-| P-J3-COVER | 1 | asa | 87.3 × 87.3 × 88.9 | yes | 41 | 1.6 | Closed end up |
-| P-UA-SHELL-1L | 1 | asa | 64.8 × 50.2 × 22.9 | yes | 20 | 0.9 | Split face on bed |
-| P-UA-SHELL-1R | 1 | asa | 64.8 × 50.2 × 22.9 | yes | 20 | 0.9 | Split face on bed |
-| P-UA-SHELL-2L | 1 | asa | 64.8 × 50.2 × 22.9 | yes | 20 | 0.9 | Split face on bed |
-| P-UA-SHELL-2R | 1 | asa | 64.8 × 50.2 × 22.9 | yes | 20 | 0.9 | Split face on bed |
-| P-J4-BELL | 1 | pa_cf | 71.9 × 71.9 × 24.5 | yes | 31 | 1.2 | Flange face on bed, axis vertical (bores print round; no supports) |
-| P-FA-SHELL-1L | 1 | asa | 49.0 × 52.8 × 16.9 | yes | 12 | 0.6 | Split face on bed |
-| P-FA-SHELL-1R | 1 | asa | 49.0 × 52.8 × 16.9 | yes | 12 | 0.6 | Split face on bed |
-| P-J5-BELL | 1 | pa_cf | 71.9 × 71.9 × 24.5 | yes | 31 | 1.2 | Flange face on bed, axis vertical (bores print round; no supports) |
-| P-WRIST-A | 1 | pa_cf | 12.0 × 60.0 × 52.0 | yes | 26 | 1.0 | Joint face (A/B) on bed |
-| P-WRIST-B | 1 | pa_cf | 88.0 × 75.9 × 58.0 | yes | 44 | 1.5 | J5 plate face on bed (bore axis vertical) |
-| P-J5-COVER-1 | 1 | asa | 77.3 × 77.3 × 46.7 | yes | 15 | 0.8 | Open end on bed |
-| P-J5-COVER-2 | 1 | asa | 77.3 × 77.3 × 51.7 | yes | 23 | 1.0 | Closed end up |
-| P-J6-CRADLE | 1 | pa_cf | 84.0 × 60.0 × 55.2 | yes | 32 | 1.2 | J5 interface face on bed |
+| PID | Qty | Layer | Material | Print bbox [mm] | ≤100 | Overhang [cm²] | Supports | Filament [g] | Est. time [h] | Orientation |
+|---|---|---|---|---|---|---|---|---|---|---|
+| P-J1-BELL | 1 | mech | pa_cf | 81.9 × 81.9 × 24.5 | yes | 32.7 | local, 32.7 cm2 | 41 | 1.5 | Flange face on bed, axis vertical (bores print round; no supports) |
+| P-J2-BELL | 1 | mech | pa_cf | 92.9 × 92.9 × 18.5 | yes | 37.7 | local, 37.7 cm2 | 37 | 1.4 | Flange face on bed, axis vertical (bores print round; no supports) |
+| P-J3-BELL | 1 | mech | pa_cf | 81.9 × 81.9 × 24.5 | yes | 32.7 | local, 32.7 cm2 | 41 | 1.5 | Flange face on bed, axis vertical (bores print round; no supports) |
+| P-J5-BELL | 1 | mech | pa_cf | 71.9 × 71.9 × 24.5 | yes | 27.7 | local, 27.7 cm2 | 31 | 1.2 | Flange face on bed, axis vertical (bores print round; no supports) |
+| P-WRIST-A | 1 | mech | pa_cf | 12.0 × 60.0 × 56.0 | yes | 2.1 | local, 2.1 cm2 | 28 | 1.1 | Joint face (A/B) on bed |
+| P-WRIST-B | 1 | mech | pa_cf | 93.0 × 75.9 × 58.0 | yes | 32.1 | local, 32.1 cm2 | 45 | 1.6 | J5 plate face on bed (bore axis vertical) |
+| P-J6-HOUSING | 1 | mech | pa_cf | 64.0 × 68.0 × 71.7 | yes | 4.5 | local, 4.5 cm2 | 64 | 2.1 | auto: rot y +90 |
+| P-J6-CAP | 1 | skin | asa | 21.7 × 68.0 × 64.0 | yes | 8.6 | local, 8.6 cm2 (doubly-curved dome (J5 x J6 cylinders): tree supports on the dome crown, sand + paint; or order as MJF PA12) | 12 | 0.6 | auto: rot x +180 |
+| P-BASE-01 | 1 | skin | asa | 85.0 × 85.0 × 89.5 | yes | 0.0 | none | 18 | 0.8 | auto: as modelled |
+| P-BASE-02 | 1 | skin | asa | 85.0 × 85.0 × 89.5 | yes | 0.0 | none | 18 | 0.8 | auto: as modelled |
+| P-BASE-03 | 1 | skin | asa | 85.0 × 85.0 × 89.5 | yes | 0.0 | none | 18 | 0.8 | auto: as modelled |
+| P-BASE-04 | 1 | skin | asa | 85.0 × 85.0 × 89.5 | yes | 0.0 | none | 18 | 0.8 | auto: as modelled |
+| P-BASE-05 | 1 | skin | asa | 79.4 × 79.4 × 49.4 | yes | 0.0 | none | 9 | 0.5 | auto: as modelled |
+| P-BASE-06 | 1 | skin | asa | 79.4 × 79.4 × 49.4 | yes | 0.0 | none | 9 | 0.5 | auto: as modelled |
+| P-BASE-07 | 1 | skin | asa | 79.4 × 79.4 × 49.4 | yes | 0.0 | none | 9 | 0.5 | auto: as modelled |
+| P-BASE-08 | 1 | skin | asa | 79.4 × 79.4 × 49.4 | yes | 0.0 | none | 9 | 0.5 | auto: as modelled |
+| P-SKIRT-01 | 1 | skin | asa | 19.1 × 10.8 × 2.4 | yes | 0.0 | none | 0 | 0.3 | auto: rot x +90 |
+| P-SKIRT-02 | 1 | skin | asa | 79.1 × 10.8 × 2.4 | yes | 0.0 | none | 1 | 0.3 | auto: rot x +90 |
+| P-SKIRT-03 | 1 | skin | asa | 10.8 × 27.1 × 2.4 | yes | 0.0 | none | 0 | 0.3 | auto: rot y -90 |
+| P-SKIRT-04 | 1 | skin | asa | 31.8 × 27.1 × 10.8 | yes | 0.0 | none | 1 | 0.3 | auto: rot x +180 |
+| P-SKIRT-05 | 1 | skin | asa | 79.0 × 60.0 × 10.8 | yes | 0.0 | none | 6 | 0.4 | auto: rot x +180 |
+| P-SKIRT-06 | 1 | skin | asa | 79.0 × 79.0 × 10.8 | yes | 0.0 | none | 8 | 0.5 | auto: rot x +180 |
+| P-SKIRT-07 | 1 | skin | asa | 79.0 × 79.0 × 10.8 | yes | 0.0 | none | 8 | 0.5 | auto: rot x +180 |
+| P-SKIRT-08 | 1 | skin | asa | 82.0 × 60.0 × 10.8 | yes | 0.0 | none | 4 | 0.4 | auto: rot x +180 |
+| P-SHOULDER-01 | 1 | skin | asa | 52.0 × 64.7 × 76.1 | yes | 0.0 | none | 11 | 0.6 | auto: as modelled |
+| P-SHOULDER-02 | 1 | skin | asa | 52.0 × 64.7 × 76.1 | yes | 0.0 | none | 11 | 0.6 | auto: as modelled |
+| P-SHOULDER-03 | 1 | skin | asa | 52.0 × 52.0 × 64.7 | yes | 0.0 | none | 8 | 0.5 | auto: rot x +90 |
+| P-SHOULDER-04 | 1 | skin | asa | 52.0 × 52.0 × 64.7 | yes | 0.0 | none | 8 | 0.5 | auto: rot x +90 |
+| P-UPPER-ARM-01 | 1 | skin | asa | 98.1 × 96.0 × 29.7 | yes | 0.0 | none | 15 | 0.7 | auto: rot x +90 |
+| P-UPPER-ARM-02 | 1 | skin | asa | 98.1 × 96.0 × 29.7 | yes | 0.0 | none | 14 | 0.7 | auto: rot x -90 |
+| P-UPPER-ARM-03 | 1 | skin | asa | 98.1 × 29.7 × 68.0 | yes | 0.0 | none | 12 | 0.6 | auto: as modelled |
+| P-UPPER-ARM-04 | 1 | skin | asa | 98.1 × 29.7 × 68.0 | yes | 0.0 | none | 12 | 0.6 | auto: as modelled |
+| P-UPPER-ARM-05 | 1 | skin | asa | 98.1 × 68.0 × 29.7 | yes | 0.0 | none | 13 | 0.7 | auto: rot x +90 |
+| P-UPPER-ARM-06 | 1 | skin | asa | 98.1 × 68.0 × 29.7 | yes | 0.0 | none | 13 | 0.7 | auto: rot x -90 |
+| P-UPPER-ARM-07 | 1 | skin | asa | 98.0 × 96.0 × 29.7 | yes | 0.0 | none | 12 | 0.7 | auto: rot x +90 |
+| P-UPPER-ARM-08 | 1 | skin | asa | 98.0 × 96.0 × 29.7 | yes | 0.0 | none | 10 | 0.6 | auto: rot x -90 |
+| P-J2-PLUG | 1 | skin | asa | 63.4 × 63.4 × 3.1 | yes | 0.0 | none | 5 | 0.4 | auto: rot x -90 |
+| P-FA-REARCAP | 1 | skin | asa | 70.0 × 72.7 × 10.6 | yes | 0.0 | none | 9 | 0.5 | auto: rot y -90 |
+| P-FOREARM-HSG-01 | 1 | skin | asa | 49.0 × 69.0 × 72.7 | yes | 0.2 | none | 15 | 0.7 | auto: rot x +90 |
+| P-FOREARM-HSG-02 | 1 | skin | asa | 49.0 × 69.0 × 72.7 | yes | 0.2 | none | 15 | 0.7 | auto: rot x +90 |
+| P-FOREARM-HSG-03 | 1 | skin | asa | 70.0 × 70.0 × 35.0 | yes | 0.0 | none | 10 | 0.6 | auto: rot y +90 |
+| P-FOREARM-HSG-04 | 1 | skin | asa | 70.0 × 72.7 × 74.2 | yes | 0.3 | none | 21 | 0.9 | auto: rot y -90 |
+| P-FOREARM-HSG-05 | 1 | skin | asa | 70.0 × 72.7 × 69.9 | yes | 0.3 | none | 21 | 0.9 | auto: rot y +90 |
+| P-FOREARM | 1 | skin | asa | 70.0 × 70.0 × 38.3 | yes | 0.0 | none | 11 | 0.6 | auto: rot y +90 |
+| P-J2-POD-R1 | 1 | skin | asa | 99.8 × 49.9 × 53.5 | yes | 0.0 | none | 12 | 0.6 | auto: rot x +90 |
+| P-J2-POD-R2 | 1 | skin | asa | 99.8 × 49.9 × 53.5 | yes | 0.0 | none | 12 | 0.6 | auto: rot x -90 |
+| P-J2-POD-R3 | 1 | skin | asa | 99.8 × 49.9 × 53.5 | yes | 0.0 | none | 12 | 0.6 | auto: rot x +90 |
+| P-J2-POD-R4 | 1 | skin | asa | 99.8 × 49.9 × 53.5 | yes | 0.0 | none | 12 | 0.6 | auto: rot x +90 |
+| P-J2-POD-CAP | 1 | skin | asa | 99.8 × 99.8 × 12.0 | yes | 0.0 | none | 13 | 0.7 | auto: rot x -90 |
+| P-J2-POD-SPIDER | 1 | skin | pa_cf | 91.0 × 91.0 × 4.0 | yes | 0.0 | none | 18 | 0.8 | auto: rot x +90 |
+| P-J3-POD-R1 | 1 | skin | asa | 98.0 × 98.0 × 70.1 | yes | 0.0 | none | 30 | 1.2 | auto: rot x +90 |
+| P-J3-POD-CAP | 1 | skin | asa | 98.0 × 98.0 × 12.0 | yes | 0.0 | none | 12 | 0.7 | auto: rot x -90 |
+| P-J3-POD-SPIDER | 1 | skin | pa_cf | 75.6 × 75.6 × 4.0 | yes | 0.0 | none | 12 | 0.6 | auto: rot x +90 |
+| P-J5-POD-R1 | 1 | skin | asa | 88.0 × 88.0 × 85.0 | yes | 0.0 | none | 32 | 1.3 | auto: rot x +90 |
+| P-J5-POD-CAP | 1 | skin | asa | 88.0 × 88.0 × 12.0 | yes | 0.0 | none | 10 | 0.6 | auto: rot x +90 |
+| P-J5-POD-SPIDER | 1 | skin | pa_cf | 70.6 × 70.6 × 4.0 | yes | 0.0 | none | 10 | 0.6 | auto: rot x +90 |
 
-**Total printed: 655 g filament, ≈ 26 h machine time** (volumetric estimate; replace with slicer figures in Phase 6).
+**Total printed: 869 g filament, ≈ 41 h machine time** (volumetric estimate; replace with slicer figures in Phase 6).
 
 ## Metal and purchased parts
 
@@ -55,44 +109,74 @@
 |---|---|---|---|---|---|
 | PUR-J1-UNIT | purchased | J1 strain-wave unit, size 17 (hd17_50) | 650 |  | L1 |
 | PUR-J1-MOTOR | purchased | J1 motor (cl17: StepperOnline 17HS24-2104-ME1K / -D-E1000 closed-loop NEMA17 (0.65 Nm hold)) | 550 |  | L1 |
-| M-BASE-PLATE | metal | Base plate | 766 | laser/waterjet 8 mm + drill/tap | L2 |
+| M-BASE-PLATE | metal | Base plate | 752 | laser/waterjet 8 mm + drill/tap | L2 |
 | M-STANDOFF | metal | J1 standoff Ø10, M5 tapped both ends (x4, shown together) | 74 | Ø10 bar, cut 87.5 mm, tap M5 | L2 |
-| M-J1-PLATE | metal | J1 fixed plate | 337 | laser 6 mm | L2 |
-| M-TURNTABLE | metal | Turntable (J1 output) | 427 | laser 8 mm + counterbore + red anodise | L2 |
+| M-J1-PLATE | metal | J1 fixed plate | 235 | laser 6 mm | L2 |
+| M-TURNTABLE | metal | Turntable (J1 output) | 400 | laser 8 mm + counterbore | L2 |
 | PUR-J2-UNIT | purchased | J2 strain-wave unit, size 20 (hd20_50) | 950 |  | L1 |
-| PUR-J2-MOTOR | purchased | J2 motor (cl23_bk: StepperOnline 23E1KBK20-20 P-series closed-loop NEMA23, 2 Nm, 24 V brake) | 1060 |  | L1 |
-| M-YOKE-R | metal | Shoulder tower (carries J2 unit, single-sided) | 164 | cut from 6 mm aluminium angle or laser + bend + red anodise | L2 |
-| M-UA-HUB | metal | Upper-arm root hub (J2 output, cantilever, tube clamp) | 493 | CNC milled 6061 + red anodise | L2 |
+| PUR-J2-MOTOR | purchased | J2 motor (cl23s_bk: StepperOnline 23E1KBK20-12 class: closed-loop NEMA23 1.2 Nm, 56 mm body, 24 V brake) | 850 |  | L1 |
+| M-YOKE-R | metal | Shoulder tower (carries J2 unit, single-sided) | 159 | laser 6 mm plates + 2 gussets, bolted + doweled | L2 |
+| M-UA-HUB | metal | Upper-arm root hub (J2 output, cantilever, tube clamp) | 524 | CNC milled 6061 | L2 |
 | PUR-J3-UNIT | purchased | J3 strain-wave unit, size 17 (hd17_50) | 650 |  | L1 |
 | PUR-J3-MOTOR | purchased | J3 motor (cl17: StepperOnline 17HS24-2104-ME1K / -D-E1000 closed-loop NEMA17 (0.65 Nm hold)) | 550 |  | L1 |
-| M-UA-TUBE | metal | Upper-arm tube Ø40x2 6061-T6, L=161.4 | 104 | cut from stock + 2 radial Ø4 dowel holes | L2 |
-| M-UA-ELBOW | metal | Elbow collar + J3 plate | 263 | CNC milled 6061 + red anodise | L2 |
-| PUR-J4-UNIT | purchased | J4 strain-wave unit, size 14 (hd14_30) | 450 |  | L1 |
+| M-UA-TUBE | metal | Upper-arm tube Ø40x2 6061-T6, L=165.1 | 106 | cut from stock + 2 radial Ø4 dowel holes | L2 |
+| M-UA-ELBOW | metal | Elbow collar + J3 plate | 245 | CNC milled 6061 | L2 |
+| PUR-J4-GEARBOX | purchased | J4 servo planetary 20:1, 42 frame (pl42_20m) | 550 |  | L1 |
 | PUR-J4-MOTOR | purchased | J4 motor (cl17: StepperOnline 17HS24-2104-ME1K / -D-E1000 closed-loop NEMA17 (0.65 Nm hold)) | 550 |  | L1 |
-| M-FA-BOX | metal | Forearm rear box (J3 output, carries J4) | 451 | CNC milled from solid, or 4 laser plates bolted+doweled + red anodise | L2 |
-| M-FA-LINK | metal | Forearm link (J4 output), hollow | 101 | lathe from Ø60 bar + red anodise | L2 |
+| M-FA-BOX | metal | Forearm rear box (J3 output, carries J4): closed torsion box | 565 | 4 laser plates + J3 plate, bolted + doweled (or CNC from solid) | L2 |
+| M-J4-NOSE | metal | J4 nose: output bearing housing (2x 61806) | 128 | lathe 6061 + mill flange; bearing seats Ø42 K6 | L2 |
+| PUR-J4-BRG | purchased | J4 output bearings 61806-2RS (x2, shown together) | 75 |  | L1 |
+| M-FA-LINK | metal | Forearm link (J4 output): journal + hollow tube + wrist flange | 158 | lathe from Ø60 bar; journal Ø30 k5; keyed bore Ø12 H7 | L2 |
 | PUR-J5-UNIT | purchased | J5 strain-wave unit, size 14 (hd14_30) | 450 |  | L1 |
 | PUR-J5-MOTOR | purchased | J5 motor (cl17s: NEMA17 closed-loop stepper, 48 mm body, encoder) | 450 |  | L1 |
 | PUR-J6-PG | purchased | J6 planetary 19.2:1 (PG19 envelope) | 170 |  | L1 |
 | PUR-J6-MOTOR | purchased | J6 motor (s17p) | 200 |  | L1 |
 | M-TOOL-FLANGE | metal | Tool flange ISO 9409-1-31.5-4-M5 | 44 | lathe 6061, keyed/clamped to Ø8 shaft | L2 |
+| PUR-J2-TIEROD | purchased | J2 M3 A2 threaded tie rods L=118 (x3, shown together) | 20 |  | L1 |
+| PUR-J3-TIEROD | purchased | J3 M3 A2 threaded tie rods L=82 (x3, shown together) | 14 |  | L1 |
+| PUR-J5-TIEROD | purchased | J5 M3 A2 threaded tie rods L=87 (x3, shown together) | 14 |  | L1 |
 
 ## Mass audit (CAD → sizing model)
 
 | Link | CAD mass [kg] |
 |---|---|
-| base | 2.522 |
-| link1 | 2.724 |
-| link2 | 2.223 |
-| link3 | 1.482 |
-| link4 | 1.163 |
-| link5 | 0.402 |
+| base | 2.409 |
+| link1 | 2.561 |
+| link2 | 2.292 |
+| link3 | 1.961 |
+| link4 | 1.241 |
+| link5 | 0.445 |
 | link6 | 0.044 |
 
-Moving mass (excl. base, payload, harness): CAD 8.04 kg vs sizing model 7.34 kg.
+Moving mass (excl. base, payload, harness): CAD 8.54 kg vs sizing model 7.23 kg.
 
-J2 gravity torque (extended, rated payload + harness from model): CAD 20.70 Nm vs model 20.59 Nm. J3: CAD 7.28 vs 7.80 Nm.
+J2 gravity torque (extended, rated payload + harness from model): CAD 22.16 Nm vs model 20.31 Nm. J3: CAD 7.32 vs 7.29 Nm.
 
+
+## Joint rotation sweeps (single joint, others at home)
+
+| Joint | Configured limits [deg] | Result |
+|---|---|---|
+| J1 | [-170, +170] | free -170.0..+170.0 deg |
+| J2 | [-100, +100] | free -100.0..+100.0 deg |
+| J3 | [-140, +140] | free -140.0..+140.0 deg |
+| J4 | [-180, +180] | free -180.0..+180.0 deg |
+| J5 | [-100, +100] | free -100.0..+100.0 deg |
+| J6 | [-360, +360] | free -360.0..+360.0 deg |
+
+Multi-joint self-collision (e.g. wrist against base) is checked in the MuJoCo model (Phase 10).
+
+
+## Service access (cover removal paths)
+
+| Access to | Result | Detail |
+|---|---|---|
+| J6 motor connector / motor (at J5 = +90 deg) | PASS | 1 part(s) removed 30 mm along their axis |
+| J2 output bolts (hub) | PASS | 1 part(s) removed 12 mm along their axis |
+| J4 motor / encoder (rear cover) | PASS | 1 part(s) removed 25 mm along their axis |
+| J2 motor / encoder (pod) | PASS | 5 part(s) removed 128 mm along their axis |
+| J3 motor / encoder (pod) | PASS | 2 part(s) removed 91 mm along their axis |
+| J5 motor / encoder (pod) | PASS | 2 part(s) removed 106 mm along their axis |
 
 ## Kinematics (home pose, mm)
 
@@ -119,7 +203,7 @@ J2 gravity torque (extended, rated payload + harness from model): CAD 20.70 Nm v
    "origin": [
     30.0,
     0,
-    220.0
+    235.0
    ],
    "axis": [
     0,
@@ -133,7 +217,7 @@ J2 gravity torque (extended, rated payload + harness from model): CAD 20.70 Nm v
    "origin": [
     30.0,
     0,
-    450.05
+    465.05
    ],
    "axis": [
     0,
@@ -145,9 +229,9 @@ J2 gravity torque (extended, rated payload + harness from model): CAD 20.70 Nm v
   },
   "J4": {
    "origin": [
-    116.0,
-    -65,
-    505.05
+    135.5,
+    -73,
+    520.05
    ],
    "axis": [
     1,
@@ -160,8 +244,8 @@ J2 gravity torque (extended, rated payload + harness from model): CAD 20.70 Nm v
   "J5": {
    "origin": [
     229.95,
-    -65,
-    505.05
+    -73,
+    520.05
    ],
    "axis": [
     0,
@@ -174,8 +258,8 @@ J2 gravity torque (extended, rated payload + harness from model): CAD 20.70 Nm v
   "J6": {
    "origin": [
     277.95,
-    -65,
-    505.05
+    -73,
+    520.05
    ],
    "axis": [
     1,
@@ -188,18 +272,20 @@ J2 gravity torque (extended, rated payload + harness from model): CAD 20.70 Nm v
  },
  "flange": [
   299.95,
-  -65,
-  505.05
+  -73,
+  520.05
  ],
- "elbow_offset_y": -65,
+ "elbow_offset_y": -73,
  "wrist_centre": [
   229.95,
-  -65,
-  505.05
+  -73,
+  520.05
  ],
+ "J3_fix_y": 8.300000000000004,
+ "upper_arm_y": -4.999999999999998,
  "D_BASE": 30.0,
  "D_ELBOW": 55.0,
- "L_BASE": 220.0,
+ "L_BASE": 235.0,
  "L_ARM": 230.05,
  "L_FOREARM": 199.95,
  "L_WRIST": 70.0

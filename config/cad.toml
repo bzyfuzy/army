@@ -104,7 +104,7 @@ out_pcd = 50.0
 out_n = 8
 out_bolt = "M4"
 out_proj = 2.0
-input_gap = 32.0
+input_gap = 22.0          # 32 -> 22: shorter J2 stack (motor shaft direct into wave-generator hub; set screw via radial port)
 mass = 0.95
 
 # NEMA17 economy planetary (J6). assumed envelope, typical of the PG series.
@@ -119,6 +119,30 @@ face_n = 4
 face_bolt = "M3"
 mass = 0.17
 
+# 42-frame servo planetary, 2-stage (J4). assumed envelope, typical of PLE/PLF-42 class.
+# Local layout: [output flange face]--len--[motor mounting face]; shaft projects forward.
+[reducer.pl42]
+status = "assumed"
+flange = 42.0             # square output flange
+od = 40.0                 # body diameter
+len = 62.0                # output flange face -> motor face (incl. NEMA17 adapter)
+pilot_d = 26.0            # male register on the output face
+pilot_h = 2.5
+face_pcd = 50.0           # 4x on the flange diagonals
+face_n = 4
+face_bolt = "M4"
+shaft_d = 12.0            # keyed output shaft
+shaft_l = 25.0
+mass = 0.55
+
+[j4_bearing]              # forearm journal bearings in the J4 nose (2x 61806-2RS, back to back)
+name = "61806-2RS"
+d = 30.0
+D = 42.0
+B = 7.0
+spacing = 30.0            # centre distance; = arm.toml joints.J4.bearing_spacing
+nose_wall = 5.0
+
 # stage id (catalog) -> reducer envelope key
 [stage_envelope]
 hd14_30 = "hd14"
@@ -126,6 +150,7 @@ hd14_50 = "hd14"
 hd17_50 = "hd17"
 hd20_50 = "hd20"
 pg17_19 = "pg17"
+pl42_20m = "pl42"
 
 # ------------------------------------------------------------- structure ----
 [structure]
@@ -141,9 +166,10 @@ motor_floor_gap = 2.0     # J1 motor rear face above base plate
 clamp_wall = 6.0          # aluminium tube-clamp wall
 hub_width = 50.0          # J2 upper-arm hub (along J2 axis)
 joint_clear = 3.0         # minimum running clearance between moving bodies
-elbow_plate_y = 16.0      # J3 reducer fixed face position along J3 axis (from upper-arm centre)
+# J3 reducer fixed-face position is DERIVED in assembly.py from the upper-arm cover width (was elbow_plate_y)
+wrist_side = -1           # J5 drive points outboard (-y, away from the upper arm): clears the arm when J3 folds
 j4_plate_x = 44.0         # J4 plate position along forearm (from J3 axis)
-wrist_out_gap = 32.0      # J5 output face distance from forearm centre line (J6 motor half-width + cradle plate + 2.85 mm)
+wrist_out_gap = 36.0      # J5 output face from forearm centre line: J6 housing radius 33.5 + 2.5
 shell_wall = 2.4
 shell_gap = 0.5           # radial gap shell <-> tube
 cable_channel = [12.0, 8.0]   # width x depth, inside link shells
@@ -166,6 +192,31 @@ d = 12.0
 D = 21.0
 B = 5.0
 status = "std"
+
+# ------------------------------------------------------- exterior skin ----
+# Industrial-design surfaces (cad/bzycad/skin.py), kept separate from the
+# mechanical structure. Covers carry no joint load. See docs/06_industrial_design.md.
+[skin]
+concept = "A"             # A sculpted capsule (selected) | B faceted | C exoskeleton (pods only)
+wall = 2.4                # cover wall
+gap = 1.0                 # min clearance cover -> mechanism of the same link
+panel_gap = 0.6           # visible panel line between covers of different links (planar faces normal to the joint axis)
+r_shoulder = 52.0         # J2 head + J2 pod
+r_big = 49.0              # upper-arm drums, J3 pod, link3 J3 drum (Ø98: single-piece rings)
+r_small = 44.0            # J5 pod
+r_j6 = 32.0               # J6 capsule (link5)
+r_nose = 35.0             # J4 nose + forearm cover (J4 wrap chamber around the Ø52 nose)
+r_fore_tip = 24.0         # forearm cover at the wrist
+cap_max_r = 49.9          # end caps <= Ø99.8 (one print)
+r_j2pod = 49.9            # J2 pod after the shoulder head (Ø99.8: single-piece rings)
+cap_len = 12.0            # cap skirt length
+edge_r = 9.0              # sculpted link side-face edge radius
+cap_fillet = 8.0          # 'printable' teardrop fillet on cap edges (45 deg start)
+waist = 0.74              # upper-arm waist depth / joint-drum radius
+seg_max = 96.0            # target length of cover segments
+bundle_d = 6.0            # harness bundle (CAN-FD + 48 V + brake) -> joint wrap-chamber radial width
+base_corner_r = 30.0      # base footprint corner radius
+base_top_d = 158.0        # base top diameter (round)
 
 # Effective-density factors for printed parts (walls + infill) used for mass
 # and filament estimates.

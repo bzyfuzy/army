@@ -21,7 +21,7 @@ base_tilt_deg = 3.0         # mounting-surface tilt allowance (creates J1 gravit
 g = 9.81
 
 [geometry]
-base_height = 0.220         # L_BASE: mounting face -> J2 axis (CAD: J1 stack + J2 hub sweep clearance)
+base_height = 0.235         # L_BASE: mounting face -> J2 axis (CAD: J1 stack + shoulder skirt + upper-arm sweep clearance)
 shoulder_offset = 0.030     # D_BASE: horizontal J1 axis -> J2 axis, toward the tool (a1)
 elbow_rise = 0.055          # D_ELBOW: J4/forearm axis above the J3 axis (in the arm plane)
 wrist_length = 0.070        # J5 axis -> flange face (d6); set by J5/J6 drive package
@@ -29,7 +29,8 @@ upper_arm_share = 0.535     # L2 / (reach - wrist_length)
 tube_clamp_length = 0.030   # length of each tube end held inside a joint housing clamp
 # Drive CoM positions (stator side) along the extended arm:
 j3_drive_offset = -0.010    # relative to J3 axis (negative = toward shoulder)
-j4_drive_pos = 0.045        # from J3 axis, along forearm (J4 drive sits at forearm rear)
+j4_drive_pos = -0.006       # from J3 axis, along forearm: CoM of J4 planetary + motor as built in CAD (cad_report mass audit)
+j4_bearing_pos = 0.098      # J4 FRONT output bearing from J3 axis (CAD: forearm box nose); planetary J4 only
 j5_drive_pos = -0.010       # relative to J5 axis (stator rides on J4 output)
 j6_drive_pos = 0.030        # from J5 axis toward flange (stator rides on J5 output)
 
@@ -38,7 +39,7 @@ J1 = [-170.0, 170.0]
 J2 = [-100.0, 100.0]        # 0 = upper arm vertical
 J3 = [-140.0, 140.0]        # 0 = forearm PERPENDICULAR to upper arm (CAD home pose); final limits from collision sweep (Phase 10)
 J4 = [-180.0, 180.0]
-J5 = [-120.0, 120.0]
+J5 = [-100.0, 100.0]       # CAD sweep: J6 housing meets wrist column at +/-108 deg; 8 deg margin
 J6 = [-360.0, 360.0]
 
 # Design motion targets at the joint OUTPUT. Speeds are deliberately modest:
@@ -95,7 +96,7 @@ bearing = "xrb_u17"
 bearing_spacing = 0.0       # crossed-roller: single bearing carries moment
 
 [joints.J2]
-drive = "cl23_bk"
+drive = "cl23s_bk"
 stage = "hd20_50"
 bearing = "xrb_u20"
 bearing_spacing = 0.090     # yoke: one bearing each side of the upper arm
@@ -106,11 +107,11 @@ stage = "hd17_50"
 bearing = "xrb_u17"
 bearing_spacing = 0.070
 
-[joints.J4]
+[joints.J4]                 # planetary cartridge + own output bearing pair (docs/07_transmission_trade.md)
 drive = "cl17"
-stage = "hd14_30"
-bearing = "xrb_u14"
-bearing_spacing = 0.040
+stage = "pl42_20m"
+bearing = "b61806"
+bearing_spacing = 0.030     # 2x 61806 in the forearm-box nose, back to back
 
 [joints.J5]
 drive = "cl17s"

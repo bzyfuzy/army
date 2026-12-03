@@ -1,6 +1,7 @@
 """Off-screen renders of the assembly for review: cad/out/render_*.png
 
-    .venv/Scripts/python cad/render.py [--exploded]
+    .venv/Scripts/python cad/render.py            # selected concept: iso/rear/front/top/exploded/mech
+    .venv/Scripts/python cad/render.py --concepts # + iso of every exterior concept (A/B/C)
 """
 from __future__ import annotations
 
@@ -43,7 +44,9 @@ def actor(shape, color):
 
 def render(parts, path, view, size=(1400, 1400), explode=False, filt=None):
     ren = vtk.vtkRenderer()
-    ren.SetBackground(1, 1, 1)
+    ren.SetBackground(0.80, 0.81, 0.83)          # neutral studio grey: red/black/graphite all read
+    ren.SetBackground2(0.97, 0.97, 0.98)
+    ren.GradientBackgroundOn()
     for p in parts:
         if filt and not filt(p):
             continue
@@ -80,6 +83,10 @@ if __name__ == "__main__":
     B = build()
     out = HERE / "out"
     out.mkdir(exist_ok=True)
+    if "--concepts" in sys.argv:
+        for c in ("A", "B", "C"):
+            render(build(c).parts, out / f"render_concept_{c}.png", (900, -1100, 700))
+    render(B.parts, out / "render_mech.png", (900, -1100, 700), filt=lambda p: p.layer == "mech")
     render(B.parts, out / "render_iso.png", (900, -1100, 700))
     render(B.parts, out / "render_rear_iso.png", (-900, 1100, 600))
     render(B.parts, out / "render_front.png", (0, -2000, 0))

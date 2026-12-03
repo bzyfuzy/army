@@ -9,15 +9,18 @@ Datasheet research was done on 2026-12-03.
 
 | Joint | Motor | Reducer | Ratio | Cont / peak avail vs. required [Nm] | Speed [°/s] | Backlash | Brake |
 |---|---|---|---|---|---|---|---|
-| J1 | NEMA17 closed-loop (17HS24-2104-ME1K) | Strain-wave size 17 | 50 | 13.6 / 18.7 vs 2.3 / 8.3 | 72 | ~1′ | – |
-| J2 | NEMA23 closed-loop **with 24 V brake** (23E1KBK20-20) | Strain-wave size 20 | 50 | 33.0 / 66.5 vs 25.9 / 36.1 | 72 | ~1′ | 90 Nm hold at output (need 30) |
-| J3 | NEMA17 closed-loop (17HS24-2104-ME1K) | Strain-wave size 17 | 50 | 13.6 / 18.7 vs 10.6 / 14.2 | 72 | ~1′ | D5: add brake |
-| J4 | NEMA17 closed-loop | Strain-wave size 14 | 30 | 4.0 / 9.0 vs 2.8 / 3.6 | 120 | ~1.5′ | – |
-| J5 | NEMA17 closed-loop, 48 mm | Strain-wave size 14 | 30 | 4.0 / 8.8 vs 2.5 / 3.2 | 120 | ~1.5′ | – |
-| J6 | NEMA17 closed-loop, 48 mm | Economy planetary (PG19) | 19.2 | 3.0 / 5.0 vs 0.5 / 0.7 | 188 | ≤1° (on the tool axis, so it does not move the flange point) | – |
+| J1 | NEMA17 closed-loop (17HS24-2104-ME1K) | Strain-wave size 17 | 50 | 13.6 / 18.7 vs 2.5 / 9.3 | 72 | ~1′ | – |
+| J2 | NEMA23 closed-loop, **short body with 24 V brake** (`cl23s_bk`, 23E1KBK20-12 class) | Strain-wave size 20 | 50 | 29.4 / 42.0 vs 26.6 / 36.7 | 72 | ~1′ | yes (brake check passes in calc) |
+| J3 | NEMA17 closed-loop (17HS24-2104-ME1K) | Strain-wave size 17 | 50 | 13.6 / 18.7 vs 9.9 / 13.3 | 72 | ~1′ | D5: add brake |
+| J4 | NEMA17 closed-loop | **2-stage planetary `pl42_20m` + own 2×61806 output bearings** | 20 | 7.2 / 9.9 vs 2.7 / 3.5 | 180 | ≤ 10′ | – |
+| J5 | NEMA17 closed-loop, 48 mm | Strain-wave size 14 | 30 | 4.0 / 8.8 vs 2.4 / 3.1 | 120 | ~1.5′ | – |
+| J6 | Pancake NEMA17 (`s17p`), inside the J6 housing | Economy planetary (PG19) | 19.2 | 1.4 / 1.8 vs 0.5 / 0.6 | 188 | ≤1° (on the tool axis, so it does not move the flange point) | – |
 
-J1 and J3 share the same motor and reducer, and J4 and J5 share the same reducer. That gives three
-strain-wave sizes and two motor frames for the whole arm.
+J1 and J3 share the same motor and reducer. Three strain-wave sizes (14/17/20) and two motor frames for the whole arm.
+
+**Redesign update (2026-12-03):** J4 moved to a planetary cartridge and J2 to the short brake motor. The harmonic,
+planetary and cycloidal comparison per axis is in [07_transmission_trade.md](07_transmission_trade.md).
+All torque figures above are from the current `python -m armcalc` (2026-12-03).
 
 ## Why not the brief's initial candidates
 

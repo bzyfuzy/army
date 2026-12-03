@@ -75,6 +75,10 @@ class Part:
     process: str = ""         # metal: laser / CNC / lathe / stock
     notes: str = ""
     color: tuple = (0.6, 0.6, 0.6)
+    overhang_mm2: float | None = None   # printed: unsupported area in print orientation
+    layer: str = "mech"       # mech = mechanical structure / purchased; skin = exterior design surface
+    sweep: bool = True        # include in joint-rotation collision sweeps
+    support_note: str = ""    # skin part that NEEDS supports: why it is unavoidable + how the surface is finished
 
     @property
     def solid(self) -> cq.Shape:
@@ -94,3 +98,94 @@ class Fastener:
     spec: str       # e.g. "ISO 4762 M4x16 12.9"
     qty: int
     where: str
+
+
+# --------------------------------------------------------------------------- #
+#  Frames, half-spaces, splitting, print orientation
+# --------------------------------------------------------------------------- #
+def frame_xy(origin, xdir, ydir) -> cq.Location:
+    """Location whose local X/Y axes map to world xdir/ydir (local Z = X x Y)."""
+    x, y = V(*xdir), V(*ydir)
+    return cq.Location(cq.Plane(origin=V(*origin), xDir=x, normal=x.cross(y)))
+
+
+def halfspace(point, normal, size: float = 4000.0) -> cq.Shape:
+    """Solid box filling the side of the plane (point, normal) that normal points into."""
+    n = V(*normal).normalized()
+    ref = V(1, 0, 0) if abs(n.x) < 0.9 else V(0, 1, 0)
+    xd = ref.cross(n).normalized()
+    b = cq.Solid.makeBox(size, size, size, V(-size / 2, -size / 2, 0))
+    return b.moved(cq.Location(cq.Plane(origin=V(*point), xDir=xd, normal=n)))
+
+
+def split(shape, planes, min_vol: float = 5.0) -> list:
+    """Cut a solid by a list of planes (point, normal). Returns non-empty solids."""
+    pieces = [solid(shape)]
+    for pt_, n in planes:
+        nxt = []
+        for p in pieces:
+            for sgn in (1, -1):
+                h = halfspace(pt_, tuple(sgn * c for c in n))
+                q = p.intersect(h)
+                for s in (q.Solids() if hasattr(q, "Solids") else [q]):
+                    if s.Volume() > min_vol:
+                        nxt.append(s)
+        pieces = nxt
+    return pieces
+
+
+ORIENTS = [[], [("x", 180)], [("x", 90)], [("x", -90)], [("y", 90)], [("y", -90)]]
+
+
+def _rot_np(rots):
+    import numpy as np
+    R = np.eye(3)
+    for axis, ang in rots:
+        a = math.radians(ang)
+        c, s = math.cos(a), math.sin(a)
+        M = {"x": [[1, 0, 0], [0, c, -s], [0, s, c]],
+             "y": [[c, 0, s], [0, 1, 0], [-s, 0, c]],
+             "z": [[c, -s, 0], [s, c, 0], [0, 0, 1]]}[axis]
+        R = np.array(M) @ R
+    return R
+
+
+def mesh(shape, tol: float = 0.3):
+    import numpy as np
+    verts, tris = solid(shape).tessellate(tol, 0.35)
+    v = np.array([(p.x, p.y, p.z) for p in verts])
+    t = np.array(tris, dtype=int)
+    return v, t
+
+
+def overhang(v, t, rots, crit_deg: float = 44.0, bed_tol: float = 1.0):
+    """Unsupported downward area [mm^2] and bbox when the mesh is printed with
+    rotations `rots` (bed = min Z). 45 deg faces are printable (crit 44 deg leaves
+    1 deg for tessellation noise). A facet is an overhang when its outward
+    normal is closer than crit_deg to straight down and it lies above the first
+    bed_tol mm (first-layer engraving and edge-fillet starts are bridged/ignored)."""
+    import numpy as np
+    w = v @ _rot_np(rots).T
+    a, b, c = w[t[:, 0]], w[t[:, 1]], w[t[:, 2]]
+    n = np.cross(b - a, c - a)
+    area = 0.5 * np.linalg.norm(n, axis=1)
+    nz = n[:, 2] / np.maximum(2 * area, 1e-12)
+    z0 = w[:, 2].min()
+    on_bed = np.maximum(np.maximum(a[:, 2], b[:, 2]), c[:, 2]) <= z0 + bed_tol
+    bad = (nz < -math.cos(math.radians(crit_deg))) & ~on_bed
+    ext = w.max(axis=0) - w.min(axis=0)
+    return float(area[bad].sum()), tuple(float(e) for e in ext)
+
+
+def auto_orient(shape, max_part: float, candidates=None):
+    """Pick the axis-aligned print orientation with the least overhang that fits
+    max_part. Returns (rots, overhang_mm2). Falls back to the smallest bbox."""
+    v, t = mesh(shape)
+    best = None
+    for rots in candidates or ORIENTS:
+        oh, ext = overhang(v, t, rots)
+        fits = max(ext) <= max_part - 0.2
+        key = (not fits, round(oh, -1), ext[2])
+        if best is None or key < best[0]:
+            best = (key, rots, oh)
+    return best[1], best[2]

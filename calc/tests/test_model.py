@@ -109,5 +109,21 @@ class TestStructure(unittest.TestCase):
         self.assertAlmostEqual(tc["delta_end"], V * L**3 / (3 * EI) + Me * L**2 / (2 * EI), places=12)
 
 
+class TestJ4Cantilever(unittest.TestCase):
+    def test_front_bearing_reaction_is_weight_plus_moment_over_spacing(self):
+        """Two-bearing shaft with an overhung load: R_front = W + M/s (statics)."""
+        arm = copy.deepcopy(ARM)
+        arm["joints"]["J4"]["bearing"] = "b61806"
+        m = ArmModel(arm, CAT)
+        s = arm["joints"]["J4"]["bearing_spacing"]
+        xb = m.x3 + arm["geometry"]["j4_bearing_pos"]
+        items = m.distal("J4")
+        W = 9.81 * sum(i.m for i in items)
+        M = 9.81 * sum(i.m * (i.x - xb) for i in items)
+        dyn = arm["safety"]["structural_dyn_factor"]
+        self.assertGreater(M, 0)
+        self.assertAlmostEqual(m.bearing_check("J4")["P"], dyn * (W + M / s), places=9)
+
+
 if __name__ == "__main__":
     unittest.main()

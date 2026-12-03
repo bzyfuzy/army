@@ -365,6 +365,16 @@ class ArmModel:
                 s = jc["bearing_spacing"]
                 P = dyn * max(M / s, 0.56 * M / s + 1.8 * Fa)
                 moment_ok = True
+        elif joint == "J4" and b["kind"] != "crossed_roller":
+            # J4 axis runs along the forearm: the distal links hang off the
+            # bearing pair as a cantilever. Front bearing (nearer the wrist) at
+            # j4_bearing_pos from J3, rear bearing `spacing` behind it.
+            # R_front = W + M/s, M = sum m g (x_i - x_front) about the front bearing.
+            s = jc["bearing_spacing"]
+            xb = self.x3 + a["geometry"]["j4_bearing_pos"]
+            M = g * sum(i.m * (i.x - xb) for i in self.distal(joint))
+            P = dyn * (W + M / s)
+            moment_ok = True
         else:
             # Joint load shared by a bearing pair; moment about the axis is the
             # joint torque (carried by the drive), so bearings see weight +

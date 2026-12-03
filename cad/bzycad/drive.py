@@ -15,6 +15,7 @@ only through steel sleeves, so its creep cannot relax bolt preload.
 """
 from __future__ import annotations
 
+import itertools
 import math
 
 import cadquery as cq
@@ -50,6 +51,13 @@ class DriveModule:
         self.inner_d = self.cone_top_d - 2 * WALL
         self.spigot_h = P.pt - r["pilot_h"] - 0.5
         self.motor_end = self.z_motor + m["length"]
+        # concealed cover fixing: 3 M3 tie rods from heat-set inserts in the bell
+        # flange back face to the cover spider behind the motor
+        c = min(4.0, m["side"] * 0.08)
+        self.motor_corner_r = math.hypot(m["side"] / 2, m["side"] / 2 - c)
+        self.r_tie = (self.motor_corner_r + self.bell_flange_d / 2) / 2
+        self.tie_angles = _tie_angles(r["fix_n"], 180.0 / r["fix_n"])
+        self.z_tie0 = self.z_plate1 + T_FLANGE
 
     # ------------------------------------------------------------ world --
     def W(self, wp):
@@ -106,7 +114,12 @@ class DriveModule:
         hb = m["bolt_spacing"] / 2
         b = holes_z(b, [(hb, hb), (-hb, hb), (-hb, -hb), (hb, -hb)], P.clear_d(m["bolt"]),
                     z1 - T_MOTOR - 0.1, z1 + 0.1)
+        # tie-rod heat-set insert pilots (cover fixing, secondary load only)
+        b = holes_z(b, self.tie_pts(), P.fit["insert_pilot"]["M3"], self.z_tie0 - 6.0, self.z_tie0 + 0.1)
         return b
+
+    def tie_pts(self):
+        return [(self.r_tie * math.cos(math.radians(a)), self.r_tie * math.sin(math.radians(a))) for a in self.tie_angles]
 
     # -------------------------------------------------------------- cutters --
     def plate_cutter_local(self) -> cq.Workplane:
@@ -138,6 +151,68 @@ class DriveModule:
             Fastener(f"ISO 4762 {r['out_bolt']} (length per hub) 12.9", r["out_n"], f"{self.j} output disc -> hub"),
             Fastener(f"ISO 8734 dowel {P.fit['dowel']:.0f}x12 m6", 2, f"{self.j} output disc -> hub"),
         ]
+
+
+class PlanetaryModule:
+    """Coaxial planetary cartridge: motor -> servo planetary -> keyed output shaft.
+
+    Local frame: +Z from the gearbox OUTPUT FLANGE FACE (z = 0) toward the motor.
+    The structure plate sits in front of the flange (z in [-pt, 0]); the shaft
+    projects through it (z < 0) into the joint's own output bearings, because a
+    planetary output bearing is not rated for the link moment.
+    """
+    def __init__(self, joint: str, origin, zdir, xdir):
+        self.j = joint
+        self.red = P.reducer(joint)
+        self.mot = P.motor(joint)
+        self.loc = frame(origin, zdir, xdir)
+        self.origin, self.zdir = origin, zdir
+        self.z_motor = self.red["len"]
+        self.motor_end = self.z_motor + self.mot["length"]
+
+    W = DriveModule.W
+    point = DriveModule.point
+
+    def reducer_local(self) -> cq.Workplane:
+        r = self.red
+        f = r["flange"]
+        body = box(-f / 2, f / 2, -f / 2, f / 2, 0, 8).edges("|Z").fillet(3)
+        body = body.union(cyl(r["od"], r["len"] - 8, (0, 0, 8)))
+        body = body.union(cyl(r["pilot_d"], r["pilot_h"], (0, 0, -r["pilot_h"])))
+        body = body.union(cyl(r["shaft_d"], r["shaft_l"], (0, 0, -r["shaft_l"])))
+        return body
+
+    def motor_local(self) -> cq.Workplane:
+        m = self.mot
+        s = m["side"]
+        body = box(-s / 2, s / 2, -s / 2, s / 2, self.z_motor, self.motor_end)
+        return body.edges("|Z").chamfer(min(4.0, s * 0.08))
+
+    def plate_cutter_local(self) -> cq.Workplane:
+        r = self.red
+        c = cyl(r["pilot_d"] + 0.05, P.pt + 1.0, (0, 0, -P.pt - 0.5))
+        return c.union(_pattern(r["face_pcd"] / 2, r["face_n"], 45.0, P.fast["tap"][r["face_bolt"]], -P.pt - 0.5, 0.5))
+
+    def fasteners(self) -> list[Fastener]:
+        r, m = self.red, self.mot
+        return [
+            Fastener(f"ISO 4762 {r['face_bolt']}x{_std_len(8 + P.pt - 1)} 12.9", r["face_n"], f"{self.j} gearbox flange -> plate (tapped)"),
+            Fastener("Motor -> gearbox adapter screws (supplied with gearbox)", 4, f"{self.j} motor"),
+            Fastener(f"DIN 6885 A key 4x4x20 + M4 end screw", 1, f"{self.j} gearbox shaft -> output journal"),
+        ]
+
+
+def _tie_angles(n_fix: int, phase: float):
+    """Three tie-rod angles midway between the fixed-ring bolts, away from the
+    coupling windows (local +-X) and spread as evenly as possible."""
+    cand = [phase + 360.0 * (k + 0.5) / n_fix for k in range(n_fix)]
+    cand = [a % 360 for a in cand if min(abs(((a % 180) + 90) % 180 - 90), 180) > 25]
+
+    def spread(c):
+        a = sorted(c)
+        gaps = [(a[(i + 1) % 3] - a[i]) % 360 for i in range(3)]
+        return min(gaps)
+    return max(itertools.combinations(cand, 3), key=spread)
 
 
 def _pattern(radius, n, phase, d, z0, z1) -> cq.Workplane:

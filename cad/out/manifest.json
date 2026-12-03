@@ -4,300 +4,671 @@
   "kind": "purchased",
   "name": "J1 strain-wave unit, size 17 (hd17_50)",
   "material": "steel",
-  "maturity": "L1"
+  "maturity": "L1",
+  "layer": "mech"
  },
  "PUR-J1-MOTOR": {
   "link": "base",
   "kind": "purchased",
   "name": "J1 motor (cl17: StepperOnline 17HS24-2104-ME1K / -D-E1000 closed-loop NEMA17 (0.65 Nm hold))",
   "material": "steel",
-  "maturity": "L1"
+  "maturity": "L1",
+  "layer": "mech"
  },
  "P-J1-BELL": {
   "link": "base",
   "kind": "printed",
   "name": "J1 motor bell (nema17 -> unit 17)",
   "material": "pa_cf",
-  "maturity": "L2"
+  "maturity": "L2",
+  "layer": "mech"
  },
  "M-BASE-PLATE": {
   "link": "base",
   "kind": "metal",
   "name": "Base plate",
   "material": "al6061",
-  "maturity": "L2"
+  "maturity": "L2",
+  "layer": "mech"
  },
  "M-STANDOFF": {
   "link": "base",
   "kind": "metal",
   "name": "J1 standoff \u00d810, M5 tapped both ends (x4, shown together)",
   "material": "al6061",
-  "maturity": "L2"
+  "maturity": "L2",
+  "layer": "mech"
  },
  "M-J1-PLATE": {
   "link": "base",
   "kind": "metal",
   "name": "J1 fixed plate",
   "material": "al6061",
-  "maturity": "L2"
- },
- "P-BASE-SHELL": {
-  "link": "base",
-  "kind": "printed",
-  "name": "Base shell quadrant (identical x4)",
-  "material": "asa",
-  "maturity": "L2"
+  "maturity": "L2",
+  "layer": "mech"
  },
  "M-TURNTABLE": {
   "link": "link1",
   "kind": "metal",
   "name": "Turntable (J1 output)",
   "material": "al6061",
-  "maturity": "L2"
+  "maturity": "L2",
+  "layer": "mech"
  },
  "PUR-J2-UNIT": {
   "link": "link1",
   "kind": "purchased",
   "name": "J2 strain-wave unit, size 20 (hd20_50)",
   "material": "steel",
-  "maturity": "L1"
+  "maturity": "L1",
+  "layer": "mech"
  },
  "PUR-J2-MOTOR": {
   "link": "link1",
   "kind": "purchased",
-  "name": "J2 motor (cl23_bk: StepperOnline 23E1KBK20-20 P-series closed-loop NEMA23, 2 Nm, 24 V brake)",
+  "name": "J2 motor (cl23s_bk: StepperOnline 23E1KBK20-12 class: closed-loop NEMA23 1.2 Nm, 56 mm body, 24 V brake)",
   "material": "steel",
-  "maturity": "L1"
+  "maturity": "L1",
+  "layer": "mech"
  },
  "P-J2-BELL": {
   "link": "link1",
   "kind": "printed",
   "name": "J2 motor bell (nema23 -> unit 20)",
   "material": "pa_cf",
-  "maturity": "L2"
+  "maturity": "L2",
+  "layer": "mech"
  },
  "M-YOKE-R": {
   "link": "link1",
   "kind": "metal",
   "name": "Shoulder tower (carries J2 unit, single-sided)",
   "material": "al6061",
-  "maturity": "L2"
+  "maturity": "L2",
+  "layer": "mech"
  },
  "M-UA-HUB": {
   "link": "link2",
   "kind": "metal",
   "name": "Upper-arm root hub (J2 output, cantilever, tube clamp)",
   "material": "al6061",
-  "maturity": "L2"
- },
- "P-J2-COVER-1": {
-  "link": "link1",
-  "kind": "printed",
-  "name": "J2 motor cover segment 1/2",
-  "material": "asa",
-  "maturity": "L2"
- },
- "P-J2-COVER-2": {
-  "link": "link1",
-  "kind": "printed",
-  "name": "J2 motor cover segment 2/2",
-  "material": "asa",
-  "maturity": "L2"
+  "maturity": "L2",
+  "layer": "mech"
  },
  "PUR-J3-UNIT": {
   "link": "link2",
   "kind": "purchased",
   "name": "J3 strain-wave unit, size 17 (hd17_50)",
   "material": "steel",
-  "maturity": "L1"
+  "maturity": "L1",
+  "layer": "mech"
  },
  "PUR-J3-MOTOR": {
   "link": "link2",
   "kind": "purchased",
   "name": "J3 motor (cl17: StepperOnline 17HS24-2104-ME1K / -D-E1000 closed-loop NEMA17 (0.65 Nm hold))",
   "material": "steel",
-  "maturity": "L1"
+  "maturity": "L1",
+  "layer": "mech"
  },
  "P-J3-BELL": {
   "link": "link2",
   "kind": "printed",
   "name": "J3 motor bell (nema17 -> unit 17)",
   "material": "pa_cf",
-  "maturity": "L2"
+  "maturity": "L2",
+  "layer": "mech"
  },
  "M-UA-TUBE": {
   "link": "link2",
   "kind": "metal",
-  "name": "Upper-arm tube \u00d840x2 6061-T6, L=161.4",
+  "name": "Upper-arm tube \u00d840x2 6061-T6, L=165.1",
   "material": "al6061",
-  "maturity": "L2"
+  "maturity": "L2",
+  "layer": "mech"
  },
  "M-UA-ELBOW": {
   "link": "link2",
   "kind": "metal",
   "name": "Elbow collar + J3 plate",
   "material": "al6061",
-  "maturity": "L2"
+  "maturity": "L2",
+  "layer": "mech"
  },
- "P-J3-COVER": {
-  "link": "link2",
-  "kind": "printed",
-  "name": "J3 motor cover segment 1/1",
-  "material": "asa",
-  "maturity": "L2"
- },
- "P-UA-SHELL-1L": {
-  "link": "link2",
-  "kind": "printed",
-  "name": "Upper-arm cover section 1/2, half L",
-  "material": "asa",
-  "maturity": "L2"
- },
- "P-UA-SHELL-1R": {
-  "link": "link2",
-  "kind": "printed",
-  "name": "Upper-arm cover section 1/2, half R",
-  "material": "asa",
-  "maturity": "L2"
- },
- "P-UA-SHELL-2L": {
-  "link": "link2",
-  "kind": "printed",
-  "name": "Upper-arm cover section 2/2, half L",
-  "material": "asa",
-  "maturity": "L2"
- },
- "P-UA-SHELL-2R": {
-  "link": "link2",
-  "kind": "printed",
-  "name": "Upper-arm cover section 2/2, half R",
-  "material": "asa",
-  "maturity": "L2"
- },
- "PUR-J4-UNIT": {
+ "PUR-J4-GEARBOX": {
   "link": "link3",
   "kind": "purchased",
-  "name": "J4 strain-wave unit, size 14 (hd14_30)",
+  "name": "J4 servo planetary 20:1, 42 frame (pl42_20m)",
   "material": "steel",
-  "maturity": "L1"
+  "maturity": "L1",
+  "layer": "mech"
  },
  "PUR-J4-MOTOR": {
   "link": "link3",
   "kind": "purchased",
   "name": "J4 motor (cl17: StepperOnline 17HS24-2104-ME1K / -D-E1000 closed-loop NEMA17 (0.65 Nm hold))",
   "material": "steel",
-  "maturity": "L1"
- },
- "P-J4-BELL": {
-  "link": "link3",
-  "kind": "printed",
-  "name": "J4 motor bell (nema17 -> unit 14)",
-  "material": "pa_cf",
-  "maturity": "L2"
+  "maturity": "L1",
+  "layer": "mech"
  },
  "M-FA-BOX": {
   "link": "link3",
   "kind": "metal",
-  "name": "Forearm rear box (J3 output, carries J4)",
+  "name": "Forearm rear box (J3 output, carries J4): closed torsion box",
   "material": "al6061",
-  "maturity": "L2"
+  "maturity": "L2",
+  "layer": "mech"
+ },
+ "M-J4-NOSE": {
+  "link": "link3",
+  "kind": "metal",
+  "name": "J4 nose: output bearing housing (2x 61806)",
+  "material": "al6061",
+  "maturity": "L2",
+  "layer": "mech"
+ },
+ "PUR-J4-BRG": {
+  "link": "link3",
+  "kind": "purchased",
+  "name": "J4 output bearings 61806-2RS (x2, shown together)",
+  "material": "steel",
+  "maturity": "L1",
+  "layer": "mech"
  },
  "M-FA-LINK": {
   "link": "link4",
   "kind": "metal",
-  "name": "Forearm link (J4 output), hollow",
+  "name": "Forearm link (J4 output): journal + hollow tube + wrist flange",
   "material": "al6061",
-  "maturity": "L2"
- },
- "P-FA-SHELL-1L": {
-  "link": "link4",
-  "kind": "printed",
-  "name": "Forearm cover section 1/1, half L",
-  "material": "asa",
-  "maturity": "L2"
- },
- "P-FA-SHELL-1R": {
-  "link": "link4",
-  "kind": "printed",
-  "name": "Forearm cover section 1/1, half R",
-  "material": "asa",
-  "maturity": "L2"
+  "maturity": "L2",
+  "layer": "mech"
  },
  "PUR-J5-UNIT": {
   "link": "link4",
   "kind": "purchased",
   "name": "J5 strain-wave unit, size 14 (hd14_30)",
   "material": "steel",
-  "maturity": "L1"
+  "maturity": "L1",
+  "layer": "mech"
  },
  "PUR-J5-MOTOR": {
   "link": "link4",
   "kind": "purchased",
   "name": "J5 motor (cl17s: NEMA17 closed-loop stepper, 48 mm body, encoder)",
   "material": "steel",
-  "maturity": "L1"
+  "maturity": "L1",
+  "layer": "mech"
  },
  "P-J5-BELL": {
   "link": "link4",
   "kind": "printed",
   "name": "J5 motor bell (nema17 -> unit 14)",
   "material": "pa_cf",
-  "maturity": "L2"
+  "maturity": "L2",
+  "layer": "mech"
  },
  "P-WRIST-A": {
   "link": "link4",
   "kind": "printed",
   "name": "Wrist housing A (forearm link -> joint)",
   "material": "pa_cf",
-  "maturity": "L2"
+  "maturity": "L2",
+  "layer": "mech"
  },
  "P-WRIST-B": {
   "link": "link4",
   "kind": "printed",
   "name": "Wrist housing B (J5 fixed side)",
   "material": "pa_cf",
-  "maturity": "L2"
- },
- "P-J5-COVER-1": {
-  "link": "link4",
-  "kind": "printed",
-  "name": "J5 motor cover segment 1/2",
-  "material": "asa",
-  "maturity": "L2"
- },
- "P-J5-COVER-2": {
-  "link": "link4",
-  "kind": "printed",
-  "name": "J5 motor cover segment 2/2",
-  "material": "asa",
-  "maturity": "L2"
+  "maturity": "L2",
+  "layer": "mech"
  },
  "PUR-J6-PG": {
   "link": "link5",
   "kind": "purchased",
   "name": "J6 planetary 19.2:1 (PG19 envelope)",
   "material": "steel",
-  "maturity": "L1"
+  "maturity": "L1",
+  "layer": "mech"
  },
  "PUR-J6-MOTOR": {
   "link": "link5",
   "kind": "purchased",
   "name": "J6 motor (s17p)",
   "material": "steel",
-  "maturity": "L1"
+  "maturity": "L1",
+  "layer": "mech"
  },
- "P-J6-CRADLE": {
+ "P-J6-HOUSING": {
   "link": "link5",
   "kind": "printed",
-  "name": "J6 cradle (J5 output -> J6 gearbox)",
+  "name": "J6 housing (J5 output -> J6 gearbox), closed shell",
   "material": "pa_cf",
-  "maturity": "L2"
+  "maturity": "L2",
+  "layer": "mech"
+ },
+ "P-J6-CAP": {
+  "link": "link5",
+  "kind": "printed",
+  "name": "J6 rear service cap (J5-coaxial dome)",
+  "material": "asa",
+  "maturity": "L2",
+  "layer": "skin"
  },
  "M-TOOL-FLANGE": {
   "link": "link6",
   "kind": "metal",
   "name": "Tool flange ISO 9409-1-31.5-4-M5",
   "material": "al6061",
-  "maturity": "L2"
+  "maturity": "L2",
+  "layer": "mech"
+ },
+ "P-BASE-01": {
+  "link": "base",
+  "kind": "printed",
+  "name": "Base enclosure piece 1/8",
+  "material": "asa",
+  "maturity": "L2",
+  "layer": "skin"
+ },
+ "P-BASE-02": {
+  "link": "base",
+  "kind": "printed",
+  "name": "Base enclosure piece 2/8",
+  "material": "asa",
+  "maturity": "L2",
+  "layer": "skin"
+ },
+ "P-BASE-03": {
+  "link": "base",
+  "kind": "printed",
+  "name": "Base enclosure piece 3/8",
+  "material": "asa",
+  "maturity": "L2",
+  "layer": "skin"
+ },
+ "P-BASE-04": {
+  "link": "base",
+  "kind": "printed",
+  "name": "Base enclosure piece 4/8",
+  "material": "asa",
+  "maturity": "L2",
+  "layer": "skin"
+ },
+ "P-BASE-05": {
+  "link": "base",
+  "kind": "printed",
+  "name": "Base enclosure piece 5/8",
+  "material": "asa",
+  "maturity": "L2",
+  "layer": "skin"
+ },
+ "P-BASE-06": {
+  "link": "base",
+  "kind": "printed",
+  "name": "Base enclosure piece 6/8",
+  "material": "asa",
+  "maturity": "L2",
+  "layer": "skin"
+ },
+ "P-BASE-07": {
+  "link": "base",
+  "kind": "printed",
+  "name": "Base enclosure piece 7/8",
+  "material": "asa",
+  "maturity": "L2",
+  "layer": "skin"
+ },
+ "P-BASE-08": {
+  "link": "base",
+  "kind": "printed",
+  "name": "Base enclosure piece 8/8",
+  "material": "asa",
+  "maturity": "L2",
+  "layer": "skin"
+ },
+ "P-SKIRT-01": {
+  "link": "link1",
+  "kind": "printed",
+  "name": "Shoulder skirt (turntable cover) piece 1/8",
+  "material": "asa",
+  "maturity": "L2",
+  "layer": "skin"
+ },
+ "P-SKIRT-02": {
+  "link": "link1",
+  "kind": "printed",
+  "name": "Shoulder skirt (turntable cover) piece 2/8",
+  "material": "asa",
+  "maturity": "L2",
+  "layer": "skin"
+ },
+ "P-SKIRT-03": {
+  "link": "link1",
+  "kind": "printed",
+  "name": "Shoulder skirt (turntable cover) piece 3/8",
+  "material": "asa",
+  "maturity": "L2",
+  "layer": "skin"
+ },
+ "P-SKIRT-04": {
+  "link": "link1",
+  "kind": "printed",
+  "name": "Shoulder skirt (turntable cover) piece 4/8",
+  "material": "asa",
+  "maturity": "L2",
+  "layer": "skin"
+ },
+ "P-SKIRT-05": {
+  "link": "link1",
+  "kind": "printed",
+  "name": "Shoulder skirt (turntable cover) piece 5/8",
+  "material": "asa",
+  "maturity": "L2",
+  "layer": "skin"
+ },
+ "P-SKIRT-06": {
+  "link": "link1",
+  "kind": "printed",
+  "name": "Shoulder skirt (turntable cover) piece 6/8",
+  "material": "asa",
+  "maturity": "L2",
+  "layer": "skin"
+ },
+ "P-SKIRT-07": {
+  "link": "link1",
+  "kind": "printed",
+  "name": "Shoulder skirt (turntable cover) piece 7/8",
+  "material": "asa",
+  "maturity": "L2",
+  "layer": "skin"
+ },
+ "P-SKIRT-08": {
+  "link": "link1",
+  "kind": "printed",
+  "name": "Shoulder skirt (turntable cover) piece 8/8",
+  "material": "asa",
+  "maturity": "L2",
+  "layer": "skin"
+ },
+ "P-SHOULDER-01": {
+  "link": "link1",
+  "kind": "printed",
+  "name": "Shoulder head cover piece 1/4",
+  "material": "asa",
+  "maturity": "L2",
+  "layer": "skin"
+ },
+ "P-SHOULDER-02": {
+  "link": "link1",
+  "kind": "printed",
+  "name": "Shoulder head cover piece 2/4",
+  "material": "asa",
+  "maturity": "L2",
+  "layer": "skin"
+ },
+ "P-SHOULDER-03": {
+  "link": "link1",
+  "kind": "printed",
+  "name": "Shoulder head cover piece 3/4",
+  "material": "asa",
+  "maturity": "L2",
+  "layer": "skin"
+ },
+ "P-SHOULDER-04": {
+  "link": "link1",
+  "kind": "printed",
+  "name": "Shoulder head cover piece 4/4",
+  "material": "asa",
+  "maturity": "L2",
+  "layer": "skin"
+ },
+ "P-UPPER-ARM-01": {
+  "link": "link2",
+  "kind": "printed",
+  "name": "Upper-arm cover (sculpted) piece 1/8",
+  "material": "asa",
+  "maturity": "L2",
+  "layer": "skin"
+ },
+ "P-UPPER-ARM-02": {
+  "link": "link2",
+  "kind": "printed",
+  "name": "Upper-arm cover (sculpted) piece 2/8",
+  "material": "asa",
+  "maturity": "L2",
+  "layer": "skin"
+ },
+ "P-UPPER-ARM-03": {
+  "link": "link2",
+  "kind": "printed",
+  "name": "Upper-arm cover (sculpted) piece 3/8",
+  "material": "asa",
+  "maturity": "L2",
+  "layer": "skin"
+ },
+ "P-UPPER-ARM-04": {
+  "link": "link2",
+  "kind": "printed",
+  "name": "Upper-arm cover (sculpted) piece 4/8",
+  "material": "asa",
+  "maturity": "L2",
+  "layer": "skin"
+ },
+ "P-UPPER-ARM-05": {
+  "link": "link2",
+  "kind": "printed",
+  "name": "Upper-arm cover (sculpted) piece 5/8",
+  "material": "asa",
+  "maturity": "L2",
+  "layer": "skin"
+ },
+ "P-UPPER-ARM-06": {
+  "link": "link2",
+  "kind": "printed",
+  "name": "Upper-arm cover (sculpted) piece 6/8",
+  "material": "asa",
+  "maturity": "L2",
+  "layer": "skin"
+ },
+ "P-UPPER-ARM-07": {
+  "link": "link2",
+  "kind": "printed",
+  "name": "Upper-arm cover (sculpted) piece 7/8",
+  "material": "asa",
+  "maturity": "L2",
+  "layer": "skin"
+ },
+ "P-UPPER-ARM-08": {
+  "link": "link2",
+  "kind": "printed",
+  "name": "Upper-arm cover (sculpted) piece 8/8",
+  "material": "asa",
+  "maturity": "L2",
+  "layer": "skin"
+ },
+ "P-J2-PLUG": {
+  "link": "link2",
+  "kind": "printed",
+  "name": "J2 service plug (access to J2 output bolts)",
+  "material": "asa",
+  "maturity": "L2",
+  "layer": "skin"
+ },
+ "P-FA-REARCAP": {
+  "link": "link3",
+  "kind": "printed",
+  "name": "Forearm rear service cover (J4 motor)",
+  "material": "asa",
+  "maturity": "L2",
+  "layer": "skin"
+ },
+ "P-FOREARM-HSG-01": {
+  "link": "link3",
+  "kind": "printed",
+  "name": "Forearm rear housing (elbow) piece 1/5",
+  "material": "asa",
+  "maturity": "L2",
+  "layer": "skin"
+ },
+ "P-FOREARM-HSG-02": {
+  "link": "link3",
+  "kind": "printed",
+  "name": "Forearm rear housing (elbow) piece 2/5",
+  "material": "asa",
+  "maturity": "L2",
+  "layer": "skin"
+ },
+ "P-FOREARM-HSG-03": {
+  "link": "link3",
+  "kind": "printed",
+  "name": "Forearm rear housing (elbow) piece 3/5",
+  "material": "asa",
+  "maturity": "L2",
+  "layer": "skin"
+ },
+ "P-FOREARM-HSG-04": {
+  "link": "link3",
+  "kind": "printed",
+  "name": "Forearm rear housing (elbow) piece 4/5",
+  "material": "asa",
+  "maturity": "L2",
+  "layer": "skin"
+ },
+ "P-FOREARM-HSG-05": {
+  "link": "link3",
+  "kind": "printed",
+  "name": "Forearm rear housing (elbow) piece 5/5",
+  "material": "asa",
+  "maturity": "L2",
+  "layer": "skin"
+ },
+ "P-FOREARM": {
+  "link": "link4",
+  "kind": "printed",
+  "name": "Forearm cover (J4 output)",
+  "material": "asa",
+  "maturity": "L2",
+  "layer": "skin"
+ },
+ "P-J2-POD-R1": {
+  "link": "link1",
+  "kind": "printed",
+  "name": "J2 pod ring 1/4",
+  "material": "asa",
+  "maturity": "L2",
+  "layer": "skin"
+ },
+ "P-J2-POD-R2": {
+  "link": "link1",
+  "kind": "printed",
+  "name": "J2 pod ring 2/4",
+  "material": "asa",
+  "maturity": "L2",
+  "layer": "skin"
+ },
+ "P-J2-POD-R3": {
+  "link": "link1",
+  "kind": "printed",
+  "name": "J2 pod ring 3/4",
+  "material": "asa",
+  "maturity": "L2",
+  "layer": "skin"
+ },
+ "P-J2-POD-R4": {
+  "link": "link1",
+  "kind": "printed",
+  "name": "J2 pod ring 4/4",
+  "material": "asa",
+  "maturity": "L2",
+  "layer": "skin"
+ },
+ "P-J2-POD-CAP": {
+  "link": "link1",
+  "kind": "printed",
+  "name": "J2 pod end cap (bayonet, engraved)",
+  "material": "asa",
+  "maturity": "L2",
+  "layer": "skin"
+ },
+ "P-J2-POD-SPIDER": {
+  "link": "link1",
+  "kind": "printed",
+  "name": "J2 cover spider (tie-rod plate, bayonet seat)",
+  "material": "pa_cf",
+  "maturity": "L2",
+  "layer": "skin"
+ },
+ "PUR-J2-TIEROD": {
+  "link": "link1",
+  "kind": "purchased",
+  "name": "J2 M3 A2 threaded tie rods L=118 (x3, shown together)",
+  "material": "steel",
+  "maturity": "L1",
+  "layer": "skin"
+ },
+ "P-J3-POD-R1": {
+  "link": "link2",
+  "kind": "printed",
+  "name": "J3 pod ring 1/1",
+  "material": "asa",
+  "maturity": "L2",
+  "layer": "skin"
+ },
+ "P-J3-POD-CAP": {
+  "link": "link2",
+  "kind": "printed",
+  "name": "J3 pod end cap (bayonet, engraved)",
+  "material": "asa",
+  "maturity": "L2",
+  "layer": "skin"
+ },
+ "P-J3-POD-SPIDER": {
+  "link": "link2",
+  "kind": "printed",
+  "name": "J3 cover spider (tie-rod plate, bayonet seat)",
+  "material": "pa_cf",
+  "maturity": "L2",
+  "layer": "skin"
+ },
+ "PUR-J3-TIEROD": {
+  "link": "link2",
+  "kind": "purchased",
+  "name": "J3 M3 A2 threaded tie rods L=82 (x3, shown together)",
+  "material": "steel",
+  "maturity": "L1",
+  "layer": "skin"
+ },
+ "P-J5-POD-R1": {
+  "link": "link4",
+  "kind": "printed",
+  "name": "J5 pod ring 1/1",
+  "material": "asa",
+  "maturity": "L2",
+  "layer": "skin"
+ },
+ "P-J5-POD-CAP": {
+  "link": "link4",
+  "kind": "printed",
+  "name": "J5 pod end cap (bayonet, engraved)",
+  "material": "asa",
+  "maturity": "L2",
+  "layer": "skin"
+ },
+ "P-J5-POD-SPIDER": {
+  "link": "link4",
+  "kind": "printed",
+  "name": "J5 cover spider (tie-rod plate, bayonet seat)",
+  "material": "pa_cf",
+  "maturity": "L2",
+  "layer": "skin"
+ },
+ "PUR-J5-TIEROD": {
+  "link": "link4",
+  "kind": "purchased",
+  "name": "J5 M3 A2 threaded tie rods L=87 (x3, shown together)",
+  "material": "steel",
+  "maturity": "L1",
+  "layer": "skin"
  }
 }

@@ -1,34 +1,42 @@
 # Phase 5 — Parametric CAD
 
-Status: **first full parametric assembly builds and passes all automated checks. No part is
-released for manufacture (maturity L3).** The generated numbers are in
-`docs/generated/cad_report.md`.
+Status: **the parametric assembly, with the industrial-design exterior (concept A), builds and passes every
+automated check. No part is released for manufacture (maturity L3).** The generated numbers are in
+`docs/generated/cad_report.md`. The exterior design is in [06_industrial_design.md](06_industrial_design.md) and the
+transmission choice in [07_transmission_trade.md](07_transmission_trade.md).
 
 ## How it works
 
 ```
 config/arm.toml  ─┐
 config/catalog.toml ─┼─► cad/bzycad (CadQuery 2.8) ─► checks ─► cad/out/{step,stl,3mf}, assemblies, BOM
-config/cad.toml  ─┘                                   └─► docs/generated/cad_report.md
+config/cad.toml  ─┘     mechanical layer + skin layer  └─► docs/generated/cad_report.md
 ```
 
 ```sh
 uv venv --python 3.12 .venv && uv pip install --python .venv/Scripts/python.exe cadquery   # once
-.venv/Scripts/python.exe cad/build.py           # build + checks + exports (~15 s)
-.venv/Scripts/python.exe cad/build.py --check   # checks only
-.venv/Scripts/python.exe cad/render.py          # PNG renders in cad/out/
+.venv/Scripts/python.exe cad/build.py                 # build + checks + exports (~3 min with sweeps)
+.venv/Scripts/python.exe cad/build.py --check         # checks only
+.venv/Scripts/python.exe cad/build.py --no-sweep      # skip the joint-rotation sweeps (~40 s)
+.venv/Scripts/python.exe cad/build.py --concept B     # build an alternative exterior concept (A/B/C)
+.venv/Scripts/python.exe cad/render.py [--concepts]   # PNG renders in cad/out/
 ```
 
-The build exits non-zero if any check fails. Changing the reach, a link share, a motor or a reducer
-in the TOML files regenerates every part. The layout is computed, not drawn, so clearances, offsets
-and stack heights follow automatically.
+The build exits non-zero if any check fails. Changing the reach, a link share, a motor or a reducer in the TOML files
+regenerates every part. That includes the covers, which are derived from the mechanical layout, never drawn
+separately.
 
 | Module | Content |
 |---|---|
 | `params.py` | Loads the three TOML files |
-| `drive.py` | **One coaxial drive module** used for J1–J5: motor → printed PA-CF bell → structure plate → strain-wave unit. Also cutters for plate and hub interfaces |
-| `assembly.py` | Layout, every custom part, segmentation, layout checks, kinematics |
-| `build.py` | Validity, 100 mm print-orientation check, pairwise interference, mass audit against `calc/`, exports, BOM, report |
+| `drive.py` | `DriveModule`: coaxial motor → PA-CF bell → plate → strain-wave unit (J1–J3, J5), with tie-rod points for the pod covers. `PlanetaryModule`: motor + planetary cartridge (J4) |
+| `assembly.py` | Layout, mechanical parts, kinematics, layout checks. Hands a layout dict (`B.lay`) to the skin |
+| `skin.py` | Exterior layer: base, shoulder, upper-arm "bone", forearm capsule, joint pods, J6 cap. Concepts A/B/C. Automatic ≤ 100 mm segmentation. Harness-chamber checks |
+| `geom.py` | Primitives, plane splitting, tessellation, **overhang metric and automatic print orientation** |
+| `build.py` | Validity, print size and supports, pairwise interference, **joint sweeps, service-removal simulation**, mass audit against `calc/`, exports, BOM, report |
+
+Every `Part` carries `layer` = `mech` (structure, purchased) or `skin` (exterior). The BOM, manifest and FreeCAD
+file group by it.
 
 ## FreeCAD
 
@@ -36,78 +44,64 @@ FreeCAD 1.1 is supported as a **native viewer and editor** for the generated geo
 
 ```sh
 .venv/Scripts/python.exe cad/build.py
-QT_QPA_PLATFORM=offscreen timeout 150 "C:/Program Files/FreeCAD 1.1/bin/FreeCAD.exe" cad/freecad_export.py
+QT_QPA_PLATFORM=offscreen timeout 300 "C:/Program Files/FreeCAD 1.1/bin/FreeCAD.exe" cad/freecad_export.py
 ```
 
-`cad/out/BZY-ARM-V1.FCStd` holds every part as a coloured solid, grouped Base / Link1–Link6 → printed /
-metal / purchased. Each part carries `PartID`, `Material` and `Maturity` properties. The file also has
-`Parameters` and `Kinematics` spreadsheets. (FreeCAD's GUI process does not exit by itself after the
-script; the `timeout` ends it once the file is saved, after ~10 s.)
+`cad/out/BZY-ARM-V1.FCStd` holds every part as a coloured solid, grouped Base / Link1–Link6 → printed / metal /
+purchased. Each part carries `PartID`, `Material` and `Maturity` properties. The file also has `Parameters` and
+`Kinematics` spreadsheets. FreeCAD's GUI process does not exit by itself after the script; the `timeout` ends it
+once the file is saved.
 
-The solids are **not parametric inside FreeCAD**. The parametric source stays `config/*.toml` +
-`cad/bzycad`. Edit there, rebuild, then regenerate the `.FCStd`. Making FreeCAD itself the parametric
-source (PartDesign bodies driven by a spreadsheet) is possible, but it means porting the generator.
+The solids are **not parametric inside FreeCAD**. The parametric source stays `config/*.toml` + `cad/bzycad`.
 
-## Design language (from `inspire/`)
+## Automated checks (all passing, 2026-12-03)
 
-The reference images show a compact red/grey desktop 6-axis arm with a dimensioned kinematic sketch
-(L_BASE, D_BASE, L_ARM, D_ELBOW, L_FOREARM, L_WRIST). We adopt its **layout and design language, not its
-parts**. Our 1 kg / 500 mm requirement and strain-wave drives make every joint larger:
-
-| Reference element | Adopted as | Parameter |
-|---|---|---|
-| L_BASE / L_ARM / L_FOREARM / L_WRIST | `base_height` 220 / L2 230 / L3 200 / d6 70 mm | arm.toml |
-| D_BASE: J2 ahead of J1 | `shoulder_offset` = 30 mm | arm.toml |
-| D_ELBOW: forearm raised above J3 | `elbow_rise` = 55 mm (no change to gravity levers in the worst pose) | arm.toml |
-| Single-sided shoulder, no yoke | Cantilever on the J2 unit's crossed-roller bearing. Checked: 2 × 5.1 Nm against a 91 Nm rating | — |
-| Square base with chamfered window | 4 identical chamfered quadrants, one recessed window per face (2 per side) | cad.toml `base_*` |
-| Red joint housings, dark link covers | Red ASA covers + red-anodised joint metal, dark-grey "pill" clamshell covers on the upper arm and forearm | colours in assembly.py |
-
-## Automated checks (all passing)
-
-* Every printed part is ≤ 100 mm in its print orientation (21 records, largest 98.3 mm).
+* Every printed part is ≤ 100 mm in its computed print orientation (48 records, largest 99.8 mm) and fits the Voron bed.
+* Skin parts print without supports, or carry a documented exception (48 of 49 support-free; `P-J6-CAP` documented).
 * No interference between any two parts in the home pose (> 1 mm³).
-* J2 hub sweep clears the turntable by 6.1 mm. J6 motor sweep clears the wrist housing.
-* J2 and J3 unit output bearings: the tilting moment of the cantilevered arm (× dynamic factor 2) is within the rating.
-* Spherical wrist: J4, J5 and J6 axes intersect. J2 → flange equals `reach` exactly.
-* `base_height` is consistent with the J1 stack and the hub sweep.
-* **Mass audit:** J2 gravity torque from CAD mass properties is 20.4 Nm against 20.6 Nm in the
-  sizing model (−0.9 %). J3 is 7.3 Nm against 7.8 Nm (−7.0 %). Gate: ±10 %. This closes the loop
-  between the CAD and the Phase 3 calculations.
+* **Single-joint sweeps** over the configured limits, with the contact angle refined to 1°. All are free: J1 ±170, J2 ±100,
+  J3 ±140, J4 ±180, J5 ±100, J6 ±360.
+* **Service access:** 6 removal paths (J2/J3/J5 pods, J4 rear cap, J2 plug, J6 cap at J5 = +90°). In each, the named parts
+  translate clear of the assembly.
+* Harness wrap chambers at the J1–J5 crossings take the Ø6 bundle + 0.5 mm.
+* J2 hub sweep clears the turntable (21 mm). Spherical wrist: J4/J5/J6 axes intersect, and the J6 housing stays inside R5s.
+* J2→flange equals `reach`. `base_height` is consistent with the J1 stack and the hub sweep.
+* J2 and J3 unit output bearings: the tilting moment (× dynamic factor 2) is within the rating.
+* **Mass audit:** J2 gravity torque CAD 22.2 Nm vs model 20.3 Nm (+9.1 %), J3 +0.4 %. Gate ±10 %. J4 drive CoM: CAD vs
+  `arm.toml` within ±5 mm. *J2 is close to the gate; see doc 06 §8.*
 
 ## Design decisions made during CAD
 
 | Decision | Reason |
 |---|---|
-| Strain-wave **units** (integrated crossed-roller output bearing), not component sets | The unit carries all output moments. Joint housings only react torque, which makes printed and metal parts simpler and stiffer. Catalog masses and bearing data updated; sizing re-run and still passing |
-| `base_height` 165 → **220 mm** | J1 stack (motor + bell + plate + unit) plus the J2 hub sweep radius of 58 mm. Checked automatically |
-| Elbow lateral offset **y = −65 mm** | Forearm and J4 bell must clear the upper-arm collar through the full J3 range. The offset does not change gravity torques (it lies along the J2/J3 axes) |
-| J4 motor behind the elbow, inside a metal box | Acts as a counterweight for J2/J3 and keeps the J4 module off the forearm |
-| J6: pancake NEMA17 + PG19 | A standard-length motor would hit the forearm during J5 rotation |
-| Forearm link: turned aluminium Ø28/Ø20 tube, not a clamped Ø32 tube | The 200 mm forearm leaves no free tube length between two clamps. One turned part is stiffer and lighter |
-| Fixed-side bolts pass through **steel compression sleeves** in every printed bell and housing | Creep of the printed part cannot relax bolt preload (load-path rule in doc 02) |
+| Strain-wave **units** (integrated crossed-roller output bearing) on J1–J3, J5 | The unit carries all output moments, so the housings only react torque |
+| J4 = planetary cartridge + own bearing nose | Doc 07. The forearm torsion box carries the reaction; the cartridge is serviceable from the rear |
+| `base_height` → **235 mm** | J1 stack + hub sweep + turntable/skirt (checked) |
+| Wrist mirrored (`wrist_side = -1`) | J5 pod clears the upper arm through J3 ±140° |
+| J3 reducer position derived from the upper-arm cover width | Removes a hand-tuned parameter (`elbow_plate_y`) |
+| J6: pancake NEMA17 + PG19 in a closed PA-CF housing | Spherical-wrist envelope, J5 bending stiffness |
+| Forearm link: turned aluminium part (Ø30 journal, Ø28 tube, Ø56 wrist flange) | One turned part, stiffer and lighter than tube + clamps |
+| Fixed-side bolts pass through **steel compression sleeves** in every printed bell and housing | Creep of the printed part cannot relax bolt preload |
+| Cover fixings concealed: tie rods + spider + bayonet caps, internal M3 into inserts | Industrial-design brief: no visible fasteners |
 
 ## Part inventory (by kind)
 
 | Kind | Items |
 |---|---|
-| Printed PA-CF (structural) | 5 motor bells, wrist housing A + B (split to stay ≤ 100 mm, with dowels and through-bolts), J6 cradle |
-| Printed ASA (non-structural) | 4 identical base-shell quadrants (tongue and groove), 3 segmented motor covers (5 segments), 4 upper-arm clamshell halves with cable channel |
-| Metal, custom | Base plate, J1 plate, 4 standoffs, turntable, 2 yoke angles, upper-arm hub, elbow collar, forearm box, forearm link, tool flange (ISO 9409-1-31.5-4-M5) |
-| Metal, stock | Ø40×2 6061-T6 upper-arm tube, 6801 idler bearing, dowels, 12.9 screws, sleeves, inserts |
-| Purchased envelopes | 5 strain-wave units, PG19, 6 motors |
+| Printed PA-CF (structural) | Motor bells J1–J3, J5; wrist A/B; J6 housing; pod spiders |
+| Printed ASA (skin) | Base shell (8), skirt plinth, shoulder head, upper-arm bone shells (8), J2 plug, forearm capsule + rear cap, forearm cover, pod rings + caps (J2/J3/J5), J6 cap |
+| Metal, custom | Base plate, J1 plate, standoffs, turntable, yoke, upper-arm hub, elbow collar, forearm torsion box, J4 nose, forearm link, tool flange (ISO 9409-1-31.5-4-M5) |
+| Metal, stock | Ø40×2 6061-T6 upper-arm tube, 2×61806 (J4), dowels, 12.9 screws, sleeves, inserts, M3 tie rods |
+| Purchased envelopes | 4 strain-wave units, 1 planetary 20:1, 1 PG19, 6 motors |
 
 ## What is still placeholder or missing (blocks L3 release)
 
-1. **Strain-wave interfaces are assumed envelopes (A1).** Bolt circles, pilots and lengths must
-   come from the chosen vendor's drawing. Every dependent part regenerates once `cad.toml` is updated.
-2. **FEA** of the printed structural parts (bells, wrist A/B, cradle) and of the forearm box,
-   under the calc load cases. It is not done yet. The cradle is the most critical.
-3. **Cable routing:** channels exist in the upper-arm shells and the J1 plate. Service loops for the
-   J1 (±170°) and J4 (±180°) crossings, the forearm-box side covers and the J4/J6 covers are not yet modelled.
-4. **Joint limits from a collision sweep.** J5 is likely limited to about ±100° by the cradle and
-   wrist housing. This needs a sweep (Phase 10).
-5. **Manufacturing drawings** for the 11 custom metal parts, with fits and tolerances. The STEP files
-   exist, but the drawings do not.
-6. **Motor envelopes** for `cl23_bk` (with brake), `cl17s` and `s17p` lengths are assumed.
-7. **Visual design:** the design language from `inspire/` is applied (see above). Surface styling (fillets on metal parts, covers for the forearm box and wrist) is still to do.
+1. **Reducer interfaces are assumed envelopes (A1).** Bolt circles, pilots and lengths for the strain-wave units and the PL42
+   cartridge must come from the chosen vendors' drawings.
+2. **FEA** of the printed structural parts (bells, wrist A/B, J6 housing) and the forearm torsion box.
+3. **Mechanical end stops** are not modelled. Bayonets, spider nut traps and the hidden lock screws are described in notes,
+   not modelled as features.
+4. **Multi-joint and self-collision** checks belong in the digital twin (Phase 10). The sweeps here are single-joint.
+5. **Manufacturing drawings** for the custom metal parts, with fits and tolerances. STEP files exist; drawings do not.
+6. **Motor envelopes** for `cl23s_bk`, `cl17s` and `s17p` are assumed lengths.
+7. **J2 torque margin** with CAD masses is ~2 % (doc 06 §8).
